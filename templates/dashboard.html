@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - Spin68 Admin{% endblock %}
+{% block head %}
+<style>
+.dash-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}.widget-pill{background:#103527;color:#4de3a0;border-radius:99px;padding:7px 12px;font-size:11px;font-weight:800}.dash-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.dash-stat{padding:17px}.dash-stat span{font-size:12px;color:var(--muted)}.dash-stat b{display:block;font-size:25px;margin:8px 0 4px}.dash-stat small{color:var(--muted);font-size:11px}.dash-cols{display:grid;grid-template-columns:1.2fr .8fr;gap:14px;margin-top:16px}.dash-table{width:100%;border-collapse:collapse}.dash-table th,.dash-table td{padding:12px 10px;border-bottom:1px solid var(--line);font-size:12px}.dash-table th{color:#9aa7bc}.money{color:#f2c45b;font-weight:800}.status-wait{color:#f2c45b;background:#3b3020;padding:5px 8px;border-radius:20px;font-size:10px}.dash-actions{display:flex;gap:6px}.dash-actions a{font-size:11px;text-decoration:none;padding:6px 9px;border-radius:6px;border:1px solid var(--line)}.widget-list{display:grid;gap:0}.widget-row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:12px}.widget-row:last-child{border:0}.green{color:#4de3a0}.yellow{color:#f2c45b}.chart{height:180px;display:flex;align-items:flex-end;gap:6px;padding:14px;background:#0e1420;border:1px solid #293142;border-radius:9px;overflow:hidden}.col{flex:1;min-width:10px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}.bar{width:70%;min-height:3px;background:linear-gradient(#e9c76d,#a77b2d);border-radius:4px 4px 0 0}.lbl{font-size:8px;color:#6d7b90;margin-top:4px}@media(max-width:1000px){.dash-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:760px){.dash-cols{grid-template-columns:1fr}}@media(max-width:420px){.dash-grid{grid-template-columns:1fr 1fr}.dash-stat b{font-size:20px}}
+
+.dash-section-head{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px 16px}
+.dash-section-head h2{font-size:15px;margin:0}.dash-section-head a{font-size:12px;text-decoration:none}.dash-stat-link{color:inherit;text-decoration:none;display:block}.dash-stat-link:hover{border-color:var(--gold)}.dash-red{color:var(--red)}.dash-live{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.dash-connection{font-size:12px;color:var(--green)}.dash-connection[data-error="true"]{color:var(--red)}.dash-summary{font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:14px;padding:0 16px 12px}.dash-summary strong{color:var(--text)}.bc-history{overflow:auto}.bc-history table{min-width:700px}.bc-message{max-width:350px;overflow-wrap:anywhere;white-space:pre-wrap}.bc-kind{color:var(--muted);font-size:11px;margin-top:5px}.chart{height:190px;gap:3px}.chart .col{min-width:0}.chart-pair{display:flex;align-items:flex-end;gap:2px;width:100%;height:100%;justify-content:center}.chart-pair .bar{min-height:0;width:38%;max-width:18px}.chart-pair .blocked-bar{background:var(--red)}.chart-caption{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin-bottom:10px}.chart-caption i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px}.dash-subheading{font-size:17px;margin:24px 0 12px}.dash-stats-note{font-size:12px;color:var(--muted);margin:-5px 0 14px}
+@media(max-width:640px){.chart .lbl{font-size:7px}.dash-stat{padding:12px}}
+</style>
+{% endblock %}
+{% block content %}
+<main class="page">
+  <section class="hero dash-top">
+    <div><h1>Dashboard</h1><p>Member Telegram, broadcast, dan klaim bonus.</p></div>
+    <div class="dash-live"><span id="db-status" class="dash-connection" role="status">● Database terhubung</span><button id="refresh-dashboard" type="button" class="btn-muted">Refresh</button></div>
+  </section>
+  <section class="dash-grid" aria-label="Ringkasan member Telegram">
+    <a href="/members" class="card dash-stat dash-stat-link"><span>Total Member</span><b id="total-members">{{ stats.members }}</b><small>Terdaftar di database</small></a>
+    <a href="/members?status=active" class="card dash-stat dash-stat-link"><span>Member Aktif</span><b class="green" id="active-members">{{ stats.active_members }}</b><small>Status aktif terakhir</small></a>
+    <a href="/members?status=blocked" class="card dash-stat dash-stat-link"><span>Member Blocked</span><b class="dash-red" id="blocked-members">{{ stats.blocked_members }}</b><small>Block terdeteksi</small></a>
+    <div class="card dash-stat"><span>Member Baru Hari Ini</span><b id="new-today">{{ stats.new_today }}</b><small>Telegram terdaftar hari ini</small></div>
+  </section>
+  <p class="dash-stats-note">Status mengikuti data terakhir yang diterima dari Telegram. <a href="/bot-management">Cek status bot &amp; webhook</a></p>
+  <section class="card">
+    <div class="dash-section-head"><h2>History Broadcast</h2><a href="/campaign-history">Lihat semua history →</a></div>
+    <div class="dash-summary"><span>Total campaign: <strong id="total-broadcasts">{{ stats.broadcasts }}</strong></span><span>Terkirim: <strong class="green" id="total-sent">{{ stats.total_sent }}</strong></span><span>Gagal: <strong class="dash-red" id="total-failed">{{ stats.total_failed }}</strong></span></div>
+    <div class="bc-history"><table class="dash-table"><thead><tr><th>Waktu</th><th>Pesan</th><th>Target</th><th>Terkirim</th><th>Gagal</th><th>Status</th></tr></thead><tbody id="broadcast-history">
+      {% for bc in stats.recent_broadcasts %}
+      <tr><td>{{ bc.created_at|replace('T',' ') }}</td><td><div class="bc-message">{{ (bc.text or '-')|truncate(180, true, '…') }}</div><div class="bc-kind">{{ 'Terjadwal' if bc.scheduled_for else 'Manual' }}{% if bc.media_type %} · {{ bc.media_type }}{% endif %}</div></td><td>{{ bc.target_count or 0 }}</td><td class="green">{{ bc.sent_count or 0 }}</td><td class="dash-red">{{ bc.failed_count or 0 }}</td><td>{{ 'Selesai' if (bc.sent_count or 0)+(bc.failed_count or 0)>=(bc.target_count or 0) else 'Belum tuntas' }}</td></tr>
+      {% else %}<tr><td colspan="6" class="muted">Belum ada history broadcast.</td></tr>{% endfor %}
+    </tbody></table></div>
+  </section>
+  <section class="card"><h3>Aktivitas Member · 30 Hari Terakhir</h3><div class="card-body"><div class="chart-caption"><span><i style="background:var(--gold)"></i>Member baru: <b id="new-30d">{{ stats.total_new_30d }}</b></span><span><i style="background:var(--red)"></i>Block terdeteksi: <b id="blocked-30d">{{ stats.total_blocked_30d }}</b></span></div><div id="chart" class="chart" aria-label="Grafik member baru dan block harian"></div></div></section>
+  <h2 class="dash-subheading">Ringkasan Bonus &amp; Widget <span class="widget-pill">● Widget {% if bonus_enabled %}aktif{% else %}nonaktif{% endif %}</span></h2>
+  <section class="dash-grid">
+    <div class="card dash-stat"><span>Total Klaim</span><b>{{ bonus.total }}</b><small>Rp{{ '{:,.0f}'.format(bonus.total_reward).replace(',', '.') }} total hadiah</small></div>
+    <div class="card dash-stat"><span>Hari Ini</span><b>{{ bonus.today }}</b><small>klaim bonus hari ini</small></div>
+    <div class="card dash-stat"><span>Menunggu Dikirim</span><b style="color:#f2c45b">{{ bonus.pending }}</b><small>perlu diproses admin</small></div>
+    <div class="card dash-stat"><span>Rata-rata Hadiah</span><b>Rp{{ '{:,.0f}'.format(bonus.average_reward).replace(',', '.') }}</b><small>per klaim</small></div>
+  </section>
+  <section class="dash-cols">
+    <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;padding:15px 16px"><b>Perlu Dikirim</b><a href="/bonus-admin#claims" style="font-size:11px;color:#e9c76d;text-decoration:none">Lihat semua klaim →</a></div>
+      <div style="padding:0 12px 8px;overflow:auto"><table class="dash-table"><thead><tr><th>Waktu</th><th>Username</th><th>Hadiah</th><th>Aksi</th></tr></thead><tbody>
+      {% for claim in recent_claims if claim.status == 'pending' %}<tr><td>{{ claim.created_at }}</td><td><b>{{ claim.username }}</b></td><td class="money">Rp{{ '{:,.0f}'.format(claim.reward_amount).replace(',', '.') }}</td><td><a href="/bonus-admin#claims" style="color:#4de3a0">Proses</a></td></tr>
+      {% else %}<tr><td colspan="4" class="muted">Belum ada klaim yang menunggu.</td></tr>{% endfor %}
+      </tbody></table></div>
+    </div>
+    <div class="card"><div style="padding:15px 16px;border-bottom:1px solid var(--line)"><b>Status Widget</b><a href="/bonus-admin#widget-settings" style="float:right;color:#e9c76d;font-size:11px;text-decoration:none">Ubah →</a></div><div class="card-body widget-list">
+      <div class="widget-row"><span class="muted">Status</span><b class="{% if bonus_enabled %}green{% else %}yellow{% endif %}">● {% if bonus_enabled %}Aktif{% else %}Nonaktif{% endif %}</b></div>
+      <div class="widget-row"><span class="muted">Jeda bermain</span><b>{{ cooldown|default('24') }} jam per member</b></div>
+      <div class="widget-row"><span class="muted">Hadiah</span><b>Atur di Hadiah &amp; Peluang</b></div>
+      <div class="widget-row"><span class="muted">Kunci username</span><b class="{% if secret_ready %}green{% else %}yellow{% endif %}">{% if secret_ready %}Terkunci{% else %}Belum dikunci{% endif %}</b></div>
+    </div></div>
+  </section>
+
+</main>
+{% endblock %}
+{% block scripts %}
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const fmt = value => Number(value || 0).toLocaleString('id-ID');
+  const fields = {
+    'total-members':'members', 'active-members':'active_members',
+    'blocked-members':'blocked_members', 'new-today':'new_today',
+    'total-broadcasts':'broadcasts', 'total-sent':'total_sent',
+    'total-failed':'total_failed', 'new-30d':'total_new_30d',
+    'blocked-30d':'total_blocked_30d'
+  };
+  function element(tag, value, className) {
+    const el = document.createElement(tag);
+    if (value !== undefined) el.textContent = value;
+    if (className) el.className = className;
+    return el;
+  }
+  function draw(chart) {
+    const labels = chart.labels || [], joins = chart.values || [], blocks = chart.blocked_values || [];
+    const max = Math.max(1,...joins.map(Number),...blocks.map(Number));
+    const frag = document.createDocumentFragment();
+    labels.forEach((day,i) => {
+      const col = element('div', undefined, 'col');
+      col.title = day + ': ' + fmt(joins[i]) + ' baru, ' + fmt(blocks[i]) + ' block';
+      const pair = element('div', undefined, 'chart-pair');
+      [joins[i], blocks[i]].forEach((value,j) => {
+        const bar = element('div', undefined, 'bar' + (j ? ' blocked-bar' : ''));
+        bar.style.height = (Number(value || 0) / max * 100) + '%';
+        pair.appendChild(bar);
+      });
+      col.append(pair, element('div', i % 5 === 0 || i === labels.length - 1 ? day.slice(5) : ' ', 'lbl'));
+      frag.appendChild(col);
+    });
+    byId('chart').replaceChildren(frag);
+  }
+  function renderHistory(rows) {
+    const frag = document.createDocumentFragment();
+    if (!rows.length) {
+      const tr = element('tr'), td = element('td','Belum ada history broadcast.','muted');
+      td.colSpan = 6; tr.appendChild(td); frag.appendChild(tr);
+    }
+    rows.forEach(row => {
+      const tr = element('tr');
+      const message = element('td');
+      const content = row.text || '-';
+      message.append(element('div', content.length > 180 ? content.slice(0,179) + '…' : content, 'bc-message'),
+        element('div', (row.scheduled_for ? 'Terjadwal' : 'Manual') + (row.media_type ? ' · ' + row.media_type : ''), 'bc-kind'));
+      tr.append(element('td', String(row.created_at || '-').replace('T',' ')), message,
+        element('td', fmt(row.target_count)), element('td', fmt(row.sent_count), 'green'),
+        element('td', fmt(row.failed_count), 'dash-red'),
+        element('td', Number(row.sent_count || 0) + Number(row.failed_count || 0) >= Number(row.target_count || 0) ? 'Selesai' : 'Belum tuntas'));
+      frag.appendChild(tr);
+    });
+    byId('broadcast-history').replaceChildren(frag);
+  }
+  let pending = false;
+  async function refresh() {
+    if (pending) return;
+    pending = true;
+    byId('refresh-dashboard').disabled = true;
+    const status = byId('db-status');
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
+    try {
+      const response = await fetch('/api/dashboard-stats', {cache:'no-store', credentials:'same-origin', signal:controller.signal});
+      if (response.status === 401) {
+        status.dataset.error = 'true';
+        status.textContent = 'Sesi habis · login ulang untuk refresh';
+        return;
+      }
+      if (!response.ok) throw new Error('Request failed');
+      const data = await response.json();
+      if (!data.ok || !data.chart || !Array.isArray(data.recent_broadcasts)) throw new Error('Invalid dashboard payload');
+      Object.entries(fields).forEach(([id,key]) => byId(id).textContent = fmt(data[key]));
+      renderHistory(data.recent_broadcasts);
+      draw(data.chart);
+      status.dataset.error = 'false';
+      status.textContent = '● Database terhubung · ' + new Date(data.updated_at).toLocaleTimeString('id-ID');
+    } catch (error) {
+      status.dataset.error = 'true';
+      status.textContent = 'Gagal refresh · menampilkan data terakhir';
+    } finally {
+      clearTimeout(timeout);
+      pending = false;
+      byId('refresh-dashboard').disabled = false;
+    }
+  }
+  draw({{ stats.chart|tojson }});
+  byId('refresh-dashboard').addEventListener('click', refresh);
+  setInterval(refresh, 15000);
+})();
+</script>
+{% endblock %}

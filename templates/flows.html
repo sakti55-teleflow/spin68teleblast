@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Flows - Spin68 Teleblast{% endblock %}
+{% block content %}<main class="page"><section class="hero"><span class="pill">AUTOMATION FLOWS</span><h1>Flows</h1><p>Terintegrasi dengan database Spin68 Teleblast.</p></section>
+<section class="card"><h3>Buat Flow</h3><div class="card-body"><form class="row" method="post" action="/flows/create"><input name="name" placeholder="Nama flow" required><input name="trigger_text" placeholder="Trigger" required><input name="reply_text" placeholder="Balasan" required><button>Tambah</button></form></div></section>
+<section class="card"><h3>Flows</h3><div class="card-body"><table><thead><tr><th>Nama</th><th>Trigger</th><th>Balasan</th><th>Status</th><th></th></tr></thead><tbody>{% for r in rows %}<tr><td>{{ r.name }}</td><td>{{ r.trigger_text }}</td><td>{{ r.reply_text }}</td><td>{{ 'ON' if r.enabled else 'OFF' }}</td><td><form method="post" action="/flows/toggle"><input type="hidden" name="flow_id" value="{{ r.id }}"><button>{{ 'OFF' if r.enabled else 'ON' }}</button></form></td></tr>{% endfor %}</tbody></table></div></section></main>{% endblock %}

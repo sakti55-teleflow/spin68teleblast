@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}Broadcast Center - Spin68 Teleblast{% endblock %}
+{% block head %}
+<style>
+/* Broadcast Center redesign — scoped to this page */
+.bc-page{--bc-bg:#0b1020;--bc-panel:#111827;--bc-panel2:#0d1424;--bc-line:#263247;--bc-muted:#8996ad;--bc-blue:#3995f5;--bc-green:#31d69a;color:#e8eef9;padding:22px 24px 34px;max-width:1500px;margin:0 auto;background-image:linear-gradient(rgba(83,115,164,.075) 1px,transparent 1px),linear-gradient(90deg,rgba(83,115,164,.075) 1px,transparent 1px);background-size:28px 28px;min-height:calc(100vh - 40px)}
+.bc-page *{box-sizing:border-box}.bc-top{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:17px 19px;border:1px solid var(--bc-line);border-radius:13px;background:rgba(17,24,39,.94);margin-bottom:14px}.bc-kicker{display:inline-flex;padding:5px 9px;border:1px solid #28547c;border-radius:20px;background:#102b46;color:#9ed1ff;font-size:10px;font-weight:800;letter-spacing:.05em}.bc-top h1{font-size:22px;margin:8px 0 4px;color:#f5f8ff}.bc-top p{margin:0;color:var(--bc-muted);font-size:12px}.bc-active{min-width:130px;text-align:center;padding:11px 15px;border:1px solid var(--bc-line);border-radius:10px;background:#0b1220}.bc-active small{display:block;color:#75839a;font-size:9px;letter-spacing:.12em}.bc-active strong{display:block;font-size:23px;margin-top:2px}.bc-active span{font-size:10px;color:var(--bc-muted)}
+.bc-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,.8fr);gap:14px;align-items:start}.bc-panel{background:rgba(17,24,39,.97);border:1px solid var(--bc-line);border-radius:13px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.14)}.bc-panel-head{padding:14px 16px;border-bottom:1px solid var(--bc-line);display:flex;justify-content:space-between;align-items:center}.bc-panel-head h2{font-size:13px;margin:0;color:#f0f5ff}.bc-panel-head p{font-size:10px;color:var(--bc-muted);margin:4px 0 0}.bc-ready{font-size:9px;font-weight:800;color:var(--bc-green)}.bc-compose{padding:15px}.bc-label{display:block;font-size:10px;font-weight:800;color:#aebbd0;letter-spacing:.07em;margin-bottom:7px}.bc-toolbar{display:flex;align-items:center;gap:5px;margin-bottom:6px}.bc-tool{width:27px;height:25px;border:1px solid #344258;border-radius:5px;background:#111a2a;color:#dce8f8;font-size:11px;font-weight:800;cursor:pointer}.bc-tool:hover,.bc-add:hover{border-color:var(--bc-blue);color:#fff}.bc-hint{font-size:9px;color:#71819a;margin-left:5px}.bc-text{width:100%;min-height:145px;resize:vertical;background:#0b1220!important;border:1px solid #2b394e!important;border-radius:8px!important;padding:12px!important;color:#eef4ff!important;font-size:12px!important;line-height:1.55}.bc-count{text-align:right;font-size:10px;color:#7f8da4;margin-top:4px}.bc-upload{margin-top:14px;display:flex;align-items:center;gap:12px;padding:13px;border:1px dashed #34465f;border-radius:9px;background:#0c1423;cursor:pointer}.bc-upload:hover{border-color:var(--bc-blue);background:#101c30}.bc-upload-icon{width:30px;height:30px;border-radius:8px;background:#152d48;color:#8bc8ff;display:grid;place-items:center;font-size:19px}.bc-upload strong{display:block;font-size:10px;color:#e7effc}.bc-upload small{display:block;font-size:9px;color:#8290a7;margin-top:4px}.bc-upload input{margin-left:auto;max-width:180px;font-size:10px;color:#aebbd0}.bc-section{margin-top:17px;padding-top:14px;border-top:1px solid #263247}.bc-section-title{font-size:10px;font-weight:800;letter-spacing:.06em;color:#b9c6d9;margin-bottom:9px}.bc-cta-list{display:grid;gap:7px}.bc-cta-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 28px;gap:7px}.bc-cta-row input{min-width:0;width:100%;height:33px;padding:0 10px;background:#0b1220!important;border:1px solid #2b394e!important;border-radius:6px!important;color:#e9f0fc!important;font-size:10px!important}.bc-remove{border:1px solid #493344;background:#211725;color:#ff9aaf;border-radius:6px;cursor:pointer}.bc-add{width:100%;height:32px;margin-top:8px;border:1px solid #344258;background:#111a2a;color:#aebbd0;border-radius:6px;font-size:10px;font-weight:700;cursor:pointer}.bc-subnote{font-size:9px;color:#77869d;margin-top:6px}.bc-delivery{margin-top:16px;padding:12px;border:1px solid #2b394e;border-radius:8px;background:#0c1423}.bc-switchline{display:flex;justify-content:space-between;align-items:center;gap:12px}.bc-switchline strong{display:block;font-size:11px}.bc-switchline small{display:block;color:#8290a7;font-size:9px;margin-top:3px}.bc-switch{appearance:none;width:34px;height:19px;border-radius:20px;background:#344258;position:relative;cursor:pointer;flex:none}.bc-switch:checked{background:#2589e9}.bc-switch:before{content:'';position:absolute;width:13px;height:13px;border-radius:50%;background:white;top:3px;left:3px;transition:.15s}.bc-switch:checked:before{left:18px}.bc-date{display:none;margin-top:11px}.bc-date.show{display:block}.bc-date input{width:100%;background:#0b1220;color:#eaf1ff;border:1px solid #2b394e;border-radius:6px;padding:9px;font-size:11px}.bc-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:13px}.bc-btn{border:1px solid #344258;border-radius:7px;padding:9px 14px;background:#121d2e;color:#dce8f8;font-size:10px;font-weight:800;cursor:pointer}.bc-btn.primary{border-color:#398ff0;background:linear-gradient(135deg,#287bdc,#42a7ff);color:white;box-shadow:0 5px 15px #1676d333}.bc-btn:disabled{opacity:.4;cursor:not-allowed}
+.bc-preview-wrap{padding:15px}.bc-phone{width:min(100%,270px);margin:0 auto;border:1px solid #344258;border-radius:18px;overflow:hidden;background:#e9edf4;box-shadow:0 10px 28px #0005}.bc-phone-head{height:34px;background:#202b3a;color:#f2f6fb;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;position:relative}.bc-phone-head:before{content:'‹';position:absolute;left:12px;font-size:20px;font-weight:400}.bc-phone-body{min-height:300px;padding:13px 10px;background:#eef1f6;display:flex;flex-direction:column;justify-content:flex-end}.bc-message{background:white;color:#202a36;border-radius:9px;padding:8px;box-shadow:0 2px 5px #0001;font-size:10px;line-height:1.45;overflow-wrap:anywhere}.bc-message-media{display:none;width:100%;max-height:130px;object-fit:cover;border-radius:6px;margin-bottom:7px}.bc-message-text{white-space:pre-wrap;min-height:20px}.bc-message-time{text-align:right;color:#8a96a5;font-size:8px;margin-top:5px}.bc-preview-buttons{display:grid;gap:4px;margin-top:5px}.bc-preview-buttons a{display:block;text-align:center;text-decoration:none;background:#e4edf8;color:#2874b8;border:1px solid #d2e0ef;border-radius:5px;padding:6px;font-size:9px;font-weight:700}.bc-tip{margin-top:12px;padding:10px;border:1px solid #263247;border-radius:8px;background:#0d1524;color:#8d9bb1;font-size:9px;line-height:1.5}.bc-tip b{color:#f4d477}.bc-history{margin-top:14px}.bc-history .bc-compose{padding:12px;overflow:auto}.bc-history table{width:100%;font-size:11px}.bc-history th,.bc-history td{padding:9px;border-bottom:1px solid #263247;text-align:left}.bc-history th{color:#8e9db4}.bc-history td{color:#dce5f3}
+@media(max-width:850px){.bc-layout{grid-template-columns:1fr}.bc-preview-wrap{padding:12px}.bc-phone{width:min(100%,320px)}.bc-top{align-items:flex-start}.bc-active{min-width:100px}}@media(max-width:520px){.bc-page{padding:12px 10px}.bc-top{padding:13px}.bc-top h1{font-size:19px}.bc-cta-row{grid-template-columns:1fr 1fr 26px}.bc-upload{flex-wrap:wrap}.bc-upload input{width:100%;max-width:none;margin-left:42px}}
+</style>
+{% endblock %}
+{% block content %}
+<main class="bc-page">
+  <header class="bc-top">
+    <div><span class="bc-kicker">BROADCAST CENTER</span><h1>Create a <span style="color:#69b8ff">Campaign</span></h1><p>Kirim pesan, foto, tombol, atau jadwalkan campaign ke member aktif.</p></div>
+    <div class="bc-active"><small>ACTIVE MEMBERS</small><strong>{{ active_count }}</strong><span>ready to receive</span></div>
+  </header>
+
+  <div class="bc-layout">
+    <section class="bc-panel">
+      <div class="bc-panel-head"><div><h2>Compose Broadcast</h2><p>Build your message and preview it before sending.</p></div><span class="bc-ready">● READY</span></div>
+      <form class="bc-compose" id="bcForm" method="post" action="/broadcast/send" enctype="multipart/form-data">
+        <label class="bc-label" for="bcText">MESSAGE / CAPTION</label>
+        <div class="bc-toolbar" aria-label="Formatting tools">
+          <button class="bc-tool" type="button" data-wrap="*" title="Bold">B</button>
+          <button class="bc-tool" type="button" data-wrap="_" title="Italic"><i>I</i></button>
+          <button class="bc-tool" type="button" data-wrap="__" title="Underline"><u>U</u></button>
+          <button class="bc-tool" type="button" data-wrap="~" title="Strikethrough">S</button>
+          <button class="bc-tool" type="button" data-wrap="`" title="Code">&lt;/&gt;</button>
+          <span class="bc-hint">Format Telegram (HTML): bold, italic, code, dan link.</span>
+        </div>
+        <textarea class="bc-text" id="bcText" name="text" maxlength="4096" placeholder="Tulis pesan broadcast kamu di sini..."></textarea>
+        <div class="bc-count"><span id="bcCount">0</span>/4096</div>
+
+        <label class="bc-upload" for="bcMedia"><span class="bc-upload-icon">＋</span><span><strong>Tambahkan Foto / Video</strong><small>Drag &amp; drop atau klik untuk memilih media<br>Foto: JPG, PNG, WEBP · Maks. 10 MB | Video: MP4, MOV, MKV, WEBM · Maks. 45 MB</small></span><input id="bcMedia" type="file" name="media" accept="image/*,video/*"></label>
+
+        <div class="bc-section"><div class="bc-section-title">CALL TO ACTION — INLINE KEYBOARD</div>
+          <div class="bc-cta-list" id="bcCtaList">
+            <div class="bc-cta-row"><input name="button_text" placeholder="🚀 Kunjungi Website" maxlength="64"><input name="button_url" type="url" placeholder="https://example.com"><button class="bc-remove" type="button" title="Hapus tombol">×</button></div>
+          </div>
+          <button class="bc-add" id="bcAdd" type="button">＋ Tambah Tombol</button>
+          <div class="bc-subnote">Maksimal 6 tombol. Setiap tombol tampil sebagai baris terpisah di bawah pesan Telegram, lengkap dengan tracking klik.</div>
+        </div>
+
+        <div class="bc-section"><div class="bc-section-title">DELIVERY</div>
+          <div class="bc-delivery"><div class="bc-switchline"><span><strong>Schedule this campaign</strong><small>Aktifkan jika ingin dikirim otomatis nanti.</small></span><input class="bc-switch" id="bcSchedule" type="checkbox" aria-label="Schedule this campaign"></div>
+            <input type="hidden" id="bcScheduleValue" name="schedule_enabled" value="0">
+            <div class="bc-date" id="bcDateWrap"><label class="bc-label" for="bcRunAt">TANGGAL &amp; WAKTU PENGIRIMAN</label><input type="datetime-local" id="bcRunAt" name="run_at"></div>
+          </div>
+        </div>
+        <div class="bc-actions"><button class="bc-btn" type="button" id="bcPreviewBtn">◎ Preview</button><button class="bc-btn primary" type="submit">🚀 Send Broadcast</button></div>
+      </form>
+    </section>
+
+    <aside class="bc-panel">
+      <div class="bc-panel-head"><div><h2>Live Preview</h2><p>Preview Telegram message</p></div><span class="bc-ready">LIVE</span></div>
+      <div class="bc-preview-wrap"><div class="bc-phone"><div class="bc-phone-head">Bot</div><div class="bc-phone-body"><div class="bc-message">
+        <img class="bc-message-media" id="bcMediaPreview" alt="Preview media">
+        <div class="bc-message-text" id="bcTextPreview">Pesan broadcast akan tampil di sini...</div>
+        <div class="bc-preview-buttons" id="bcButtonsPreview"></div><div class="bc-message-time">now</div>
+      </div></div></div>
+        <div class="bc-tip"><b>💡 Tip:</b> Pesan dengan visual + CTA biasanya lebih mudah menarik perhatian.</div>
+      </div>
+    </aside>
+  </div>
+
+  <section class="bc-panel bc-history"><div class="bc-panel-head"><div><h2>Campaign Terakhir</h2><p>Ringkasan pengiriman terbaru.</p></div></div><div class="bc-compose">
+    <table><thead><tr><th>Pesan</th><th>Target</th><th>Terkirim</th><th>Gagal</th></tr></thead><tbody>{% for h in history %}<tr><td>{{ h.text }}</td><td>{{ h.target_count }}</td><td>{{ h.sent_count }}</td><td>{{ h.failed_count }}</td></tr>{% else %}<tr><td colspan="4" style="color:#8492a8">Belum ada campaign.</td></tr>{% endfor %}</tbody></table>
+  </div></section>
+</main>
+{% endblock %}
+{% block scripts %}
+<script>
+(()=>{
+ const text=document.getElementById('bcText'), count=document.getElementById('bcCount'), textPreview=document.getElementById('bcTextPreview');
+ const list=document.getElementById('bcCtaList'), buttonsPreview=document.getElementById('bcButtonsPreview'), add=document.getElementById('bcAdd');
+ const media=document.getElementById('bcMedia'), mediaPreview=document.getElementById('bcMediaPreview');
+ const schedule=document.getElementById('bcSchedule'), scheduleValue=document.getElementById('bcScheduleValue'), dateWrap=document.getElementById('bcDateWrap');
+ const escapeHtml=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function update(){count.textContent=text.value.length;textPreview.textContent=text.value||'Pesan broadcast akan tampil di sini...';buttonsPreview.innerHTML='';list.querySelectorAll('.bc-cta-row').forEach(row=>{const label=row.querySelector('[name="button_text"]').value.trim(),url=row.querySelector('[name="button_url"]').value.trim();if(label){const a=document.createElement('a');a.textContent=label;a.href='#';a.addEventListener('click',e=>e.preventDefault());buttonsPreview.appendChild(a)}});add.disabled=list.children.length>=6;}
+ text.addEventListener('input',update);
+ list.addEventListener('input',update);
+ list.addEventListener('click',e=>{if(e.target.classList.contains('bc-remove')){if(list.children.length>1)e.target.closest('.bc-cta-row').remove();else e.target.closest('.bc-cta-row').querySelectorAll('input').forEach(i=>i.value='');update()}});
+ add.addEventListener('click',()=>{if(list.children.length>=6)return;const row=document.createElement('div');row.className='bc-cta-row';row.innerHTML='<input name="button_text" placeholder="Button text" maxlength="64"><input name="button_url" type="url" placeholder="https://example.com"><button class="bc-remove" type="button" title="Hapus tombol">×</button>';list.appendChild(row);update()});
+ document.querySelectorAll('[data-wrap]').forEach(btn=>btn.addEventListener('click',()=>{const mark=btn.dataset.wrap,start=text.selectionStart,end=text.selectionEnd,selected=text.value.slice(start,end)||'teks';text.setRangeText(mark+selected+mark,start,end,'select');text.focus();update()}));
+ media.addEventListener('change',()=>{const file=media.files&&media.files[0];if(!file){mediaPreview.style.display='none';return}if(file.type.startsWith('image/')){mediaPreview.src=URL.createObjectURL(file);mediaPreview.style.display='block'}else{mediaPreview.removeAttribute('src');mediaPreview.style.display='none'}});
+ schedule.addEventListener('change',()=>{scheduleValue.value=schedule.checked?'1':'0';dateWrap.classList.toggle('show',schedule.checked);document.getElementById('bcRunAt').required=schedule.checked});
+ document.getElementById('bcPreviewBtn').addEventListener('click',()=>{update();document.querySelector('.bc-panel:nth-child(2)').scrollIntoView({behavior:'smooth',block:'center'})});
+ document.getElementById('bcForm').addEventListener('submit',e=>{if(schedule.checked&&!document.getElementById('bcRunAt').value){e.preventDefault();alert('Pilih tanggal dan waktu pengiriman terlebih dahulu.')}});
+ update();
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Members - Spin68 Teleblast{% endblock %}
+{% block content %}<main class="page"><section class="hero"><span class="pill">MEMBER CENTER</span><h1>Members</h1><p>Terintegrasi dengan database Spin68 Teleblast.</p></section>
+<section class="card"><h3>Members</h3><div class="card-body">
+<form class="row" method="get" action="/members"><input name="q" value="{{ q }}" placeholder="Cari Telegram ID / username / nama"><select name="status" aria-label="Filter status"><option value="all" {% if status == 'all' %}selected{% endif %}>Semua status</option><option value="active" {% if status == 'active' %}selected{% endif %}>Aktif</option><option value="blocked" {% if status == 'blocked' %}selected{% endif %}>Blocked</option></select><button>Cari</button></form>
+<table><thead><tr><th>ID</th><th>Nama</th><th>Username</th><th>Status</th><th>Last Seen</th><th>Blocked At</th></tr></thead><tbody>
+{% for m in members %}<tr><td>{{ m.chat_id }}</td><td>{{ m.first_name or '-' }}</td><td>{{ m.username or '-' }}</td><td>{{ 'ACTIVE' if m.is_active else 'BLOCKED' }}</td><td>{{ m.last_seen }}</td><td>{{ m.blocked_at or "-" }}</td></tr>{% else %}<tr><td colspan="6" class="muted">Tidak ada member sesuai filter.</td></tr>{% endfor %}
+</tbody></table></div></section></main>{% endblock %}

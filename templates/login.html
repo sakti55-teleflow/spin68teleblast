@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Login - Spin68 Teleblast</title>
+<style>
+body{margin:0;background:#07101b;color:#fff;font-family:Arial;display:grid;place-items:center;min-height:100vh}
+.box{width:min(390px,92vw);background:#0b1523;border:1px solid #223247;border-radius:14px;padding:24px}
+h1{margin:0 0 8px}.muted{color:#87a7c6;font-size:13px;margin-bottom:18px}
+input{width:100%;padding:12px;background:#08111d;border:1px solid #223247;color:#fff;border-radius:8px}
+button{width:100%;margin-top:10px;padding:12px;border:0;border-radius:8px;background:#3a8fe5;color:#fff;font-weight:700}
+.err{margin-top:12px;color:#ff7f89}
+</style>
+</head>
+<body><form class="box" method="post" action="/login">
+<h1>Spin68 Teleblast</h1><div class="muted">Admin Panel</div>
+<input name="password" type="password" placeholder="Password admin" required>
+<button>Login</button>
+{% if error %}<div class="err">{{ error }}</div>{% endif %}
+</form></body></html>

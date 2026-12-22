@@ -1,0 +1,22 @@
+<aside class="sidebar">
+  <a class="side-brand" href="/" aria-label="Spin68"><img class="side-brand-logo" src="/static/spin68-logo.png" alt="Spin68"></a>
+  <div class="side-label">UTAMA</div>
+  <nav class="side-nav">
+    <a href="/" class="{% if active == 'dashboard' %}active{% endif %}"><span>▦</span> Dashboard</a>
+    <a href="/bot-replies" class="{% if active == 'bot_reply_settings' %}active{% endif %}"><span>✎</span> Bot Reply Settings</a>
+  </nav>
+  <div class="side-label">TELEBLAST</div>
+  <nav class="side-nav side-secondary">
+    <a href="/inbox" class="{% if active == 'inbox' %}active{% endif %}"><span>✉</span> Inbox</a>
+    <a href="/members" class="{% if active == 'members' %}active{% endif %}"><span>♙</span> Members</a>
+    <a href="/broadcast" class="{% if active == 'broadcast' %}active{% endif %}"><span>➤</span> Broadcast</a>
+    <a href="/followups" class="{% if active == 'followups' %}active{% endif %}"><span>◷</span> Follow Up</a>
+    <a href="/flows" class="{% if active == 'flows' %}active{% endif %}"><span>⌘</span> Flows</a>
+    <details><summary>••• Lainnya</summary><div class="side-submenu">
+      <a href="/schedule">Schedule</a><a href="/tracking">Tracking</a><a href="/quick-replies">Quick Reply</a><a href="/campaign-history">Campaign History</a><a href="/bot-management">Bot Management</a><a href="/jam-ramai">Jam Ramai</a><a href="/labels">Label Member</a><a href="/agents">Agent Management</a><a href="/settings">Settings</a>
+    </div></details>
+  </nav>
+  <div class="side-bottom">
+    <a class="side-logout" href="/logout">Keluar</a>
+  </div>
+</aside>

@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Follow Up Timer - Spin68 Teleblast{% endblock %}
+{% block content %}<main class="page"><section class="hero"><span class="pill">FOLLOW UP</span><h1>Follow Up Timer</h1><p>Terintegrasi dengan database Spin68 Teleblast.</p></section>
+<section class="card"><h3>Buat Follow Up</h3><div class="card-body"><form class="row" method="post" action="/followups/create"><select name="chat_id">{% for m in members %}<option value="{{ m.chat_id }}">{{ m.first_name or m.chat_id }}</option>{% endfor %}</select><input name="text" placeholder="Pesan" required><input type="datetime-local" name="run_at" required><button>Simpan</button></form></div></section>
+<section class="card"><h3>Daftar Follow Up</h3><div class="card-body"><table><thead><tr><th>Member</th><th>Pesan</th><th>Jadwal</th><th>Status</th></tr></thead><tbody>{% for r in rows %}<tr><td>{{ r.first_name or r.username or r.chat_id }}</td><td>{{ r.text }}</td><td>{{ r.run_at }}</td><td>{{ 'TERKIRIM' if r.sent else 'MENUNGGU' }}</td></tr>{% endfor %}</tbody></table></div></section></main>{% endblock %}

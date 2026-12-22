@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Agent Management - Spin68 Teleblast{% endblock %}
+{% block content %}<main class="page"><section class="hero"><span class="pill">AGENT MANAGEMENT</span><h1>Agent Management</h1><p>Terintegrasi dengan database Spin68 Teleblast.</p></section>
+<section class="card"><h3>Tambah Agent</h3><div class="card-body"><form class="row" method="post" action="/agents/create"><input name="name" placeholder="Nama agent" required><button>Tambah</button></form></div></section>
+<section class="card"><h3>Daftar Agent</h3><div class="card-body"><table><thead><tr><th>Nama</th><th>Status</th><th>Dibuat</th><th></th></tr></thead><tbody>{% for r in rows %}<tr><td>{{ r.name }}</td><td>{{ 'AKTIF' if r.enabled else 'NONAKTIF' }}</td><td>{{ r.created_at }}</td><td><form method="post" action="/agents/toggle"><input type="hidden" name="agent_id" value="{{ r.id }}"><button>{{ 'Nonaktifkan' if r.enabled else 'Aktifkan' }}</button></form></td></tr>{% endfor %}</tbody></table></div></section></main>{% endblock %}

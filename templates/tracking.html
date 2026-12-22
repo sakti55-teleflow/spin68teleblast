@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Tracking - Spin68 Teleblast{% endblock %}
+{% block content %}<main class="page"><section class="hero"><span class="pill">TRACKING CENTER</span><h1>Tracking</h1><p>Terintegrasi dengan database Spin68 Teleblast.</p></section>
+<div class="grid"><section class="card stat">Total Clicks<b>{{ total }}</b></section><section class="card"><h3>Buat Tracking Link</h3><div class="card-body"><form class="row" method="post" action="/tracking/create"><input name="label" placeholder="Nama link"><input name="target_url" style="flex:1" placeholder="https://..." required><button>Buat</button></form></div></section></div>
+<section class="card"><h3>Tracking Links</h3><div class="card-body"><table><thead><tr><th>Nama</th><th>Link</th><th>Tujuan</th><th>Klik</th></tr></thead><tbody>{% for r in links %}<tr><td>{{ r.label or '-' }}</td><td>/t/{{ r.token }}</td><td>{{ r.target_url }}</td><td>{{ r.clicks }}</td></tr>{% endfor %}</tbody></table></div></section></main>{% endblock %}

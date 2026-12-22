@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Jam Ramai - Spin68 Teleblast{% endblock %}
+{% block content %}<main class="page"><section class="hero"><span class="pill">PEAK HOURS</span><h1>Jam Ramai</h1><p>Terintegrasi dengan database Spin68 Teleblast.</p></section>
+<div class="grid"><section class="card stat">Jam Teramai<b>{{ top_hour }}:00</b><span class="muted">{{ top_total }} pesan</span></section></div>
+<section class="card"><h3>Aktivitas per Jam</h3><div class="card-body"><table><thead><tr><th>Jam</th><th>Pesan Masuk</th></tr></thead><tbody>{% for h,t in by_hour.items() %}<tr><td>{{ h }}:00</td><td>{{ t }}</td></tr>{% endfor %}</tbody></table></div></section></main>{% endblock %}

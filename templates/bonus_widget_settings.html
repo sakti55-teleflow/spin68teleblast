@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+{% block title %}Pengaturan Widget - Spin68{% endblock %}
+{% block head %}
+<style>
+.widget-settings-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.widget-settings-col{display:grid;gap:16px;min-width:0}
+.widget-card{background:#151a26;border:1px solid #293142;border-radius:14px;overflow:hidden}
+.widget-card h3{font-size:16px;margin:0;padding:18px 18px 7px;color:#f2f5fb}
+.widget-card .card-intro{padding:0 18px 12px;color:#929db1;font-size:12px;line-height:1.55;margin:0}
+.widget-card-body{padding:4px 18px 18px}
+.widget-field{display:grid;gap:7px;margin:0 0 12px}
+.widget-field label,.widget-label{font-size:12px;color:#9da8bb}
+.widget-field input[type=text],.widget-field input[type=url],.widget-field input[type=number]{width:100%;min-width:0;background:#0e121b;border:1px solid #30394b;border-radius:8px;color:#f3f6fc;padding:11px 12px;font:inherit;font-size:14px}
+.widget-help{font-size:11px;color:#8995aa;line-height:1.55;margin-top:-2px}
+.widget-toggle{display:flex;align-items:center;justify-content:space-between;gap:14px;background:#0e121b;border:1px solid #30394b;border-radius:9px;padding:12px;margin:12px 0}
+.widget-toggle strong{display:block;font-size:13px;color:#f2f5fb;margin-bottom:3px}
+.widget-toggle small{display:block;font-size:11px;color:#8f9bb0;line-height:1.45}
+.widget-toggle input{width:20px;height:20px;accent-color:#35d394}
+.widget-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.widget-preview-logo{height:150px;background:#0e121b;border-radius:9px;display:flex;align-items:center;justify-content:center;padding:18px;margin-top:12px}
+.widget-preview-logo img{max-width:100%;max-height:110px;object-fit:contain}
+.widget-preview-caption{text-align:center;color:#8995aa;font-size:11px;margin-top:9px}
+.widget-themes{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.widget-theme{display:inline-flex;align-items:center;gap:7px;border:1px solid #30394b;background:#0e121b;color:#aeb8c9;border-radius:9px;padding:9px 11px;font-size:12px;cursor:pointer}
+.widget-theme input{position:absolute;opacity:0;pointer-events:none}
+.widget-theme:has(input:checked){border-color:#e3b84d;color:#fff;box-shadow:0 0 0 1px #e3b84d55}
+.theme-dot{width:13px;height:13px;border-radius:50%;display:inline-block}
+.theme-gold{background:linear-gradient(135deg,#ffe27b,#a86b16)}.theme-red{background:linear-gradient(135deg,#ff5871,#c90036)}.theme-blue{background:linear-gradient(135deg,#54a5ff,#1744bd)}.theme-green{background:linear-gradient(135deg,#45e0a1,#08784d)}
+.widget-save{background:#348fe0;color:#fff;border:0;border-radius:8px;padding:11px 16px;font-weight:700;cursor:pointer}
+.widget-link-preview{background:#0e121b;border:1px dashed #394457;border-radius:9px;padding:12px;margin-top:12px;font-size:11px;line-height:1.6;color:#9da8bb;overflow-wrap:anywhere}
+.widget-link-preview a{color:#f1c65f}
+.widget-status-pill{float:right;background:#123526;color:#42d99a;border-radius:20px;padding:7px 12px;font-size:11px;font-weight:700}
+@media(max-width:900px){.widget-settings-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.widget-two{grid-template-columns:1fr}.widget-settings-grid{gap:12px}.widget-card-body{padding-left:13px;padding-right:13px}}
+</style>
+{% endblock %}
+{% block content %}
+<main class="page">
+  <section class="hero">
+    <span class="widget-status-pill">● Widget {{ "aktif" if enabled else "nonaktif" }}</span>
+    <h1>Pengaturan Widget</h1>
+    <p>Status event, jeda bermain, tampilan, dan tombol Claim.</p>
+  </section>
+
+  {% if request.query_params.get('saved') %}<div class="notice ok">Pengaturan widget berhasil disimpan.</div>{% endif %}
+
+  <form method="post" action="/bonus-admin/settings">
+    <div class="widget-settings-grid">
+      <div class="widget-settings-col">
+        <section class="widget-card">
+          <h3>Umum</h3>
+          <p class="card-intro">Nyalakan/matikan event dan atur seberapa sering member boleh main.</p>
+          <div class="widget-card-body">
+            <div class="widget-field">
+              <label for="brand">Nama brand / website</label>
+              <input id="brand" type="text" name="brand" maxlength="60" value="{{ brand|e }}" placeholder="SPIN68">
+              <div class="widget-help">Hanya tampil di panel admin ini (sidebar, layar login, judul tab browser) supaya tidak tertukar saat mengelola beberapa website. Member tidak melihatnya.</div>
+            </div>
+            <label class="widget-toggle">
+              <span><strong>Widget aktif</strong><small>Kalau mati, member melihat "Event sedang ditutup".</small></span>
+              <input type="checkbox" name="enabled" value="1" {% if enabled %}checked{% endif %}>
+            </label>
+            <div class="widget-field" style="margin-bottom:0">
+              <label for="cooldown">Jeda bermain per user (jam)</label>
+              <input id="cooldown" type="number" name="cooldown" min="1" max="720" value="{{ cooldown }}" required>
+            </div>
+          </div>
+        </section>
+
+        <section class="widget-card">
+          <h3>Tombol Claim</h3>
+          <p class="card-intro">Tombol di popup hadiah setelah member menang.</p>
+          <div class="widget-card-body">
+            <div class="widget-field">
+              <label for="claim_url">Link tombol "Claim di sini"</label>
+              <input id="claim_url" type="text" name="claim_url" value="{{ claim_url|e }}" placeholder="https://t.me/username_bot?start=claim_{username}_{hadiah}">
+              <div class="widget-help">Kosongkan untuk menyembunyikan tombol. Bisa pakai <code>{username}</code>, <code>{hadiah}</code>, dan <code>{id}</code> yang otomatis diganti dengan data pemenang.</div>
+            </div>
+            <label class="widget-toggle">
+              <span><strong>Buka link di tab baru</strong></span>
+              <input type="checkbox" name="claim_new_tab" value="1" {% if claim_new_tab %}checked{% endif %}>
+            </label>
+            <div class="widget-link-preview">
+              {% if claim_url %}
+                <b style="color:#42d99a">✓ Link ini yang dipakai widget sekarang.</b><br>
+                Contoh jika member menang Rp25.000, tombol Claim membuka:<br>
+                <code>{{ claim_url.replace('{username}','contohuser').replace('{hadiah}','25000').replace('{id}','123')|e }}</code><br>
+                <a href="{{ claim_url.replace('{username}','contohuser').replace('{hadiah}','25000').replace('{id}','123')|e }}" target="_blank" rel="noopener">Tes buka link ↗</a>
+              {% else %}
+                Link belum diatur. Tombol Claim tidak ditampilkan pada popup.
+              {% endif %}
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="widget-settings-col">
+        <section class="widget-card">
+          <h3>Tampilan</h3>
+          <p class="card-intro">Judul dan logo yang tampil di bagian atas widget.</p>
+          <div class="widget-card-body">
+            <div class="widget-field">
+              <label for="title">Judul widget</label>
+              <input id="title" type="text" name="title" maxlength="80" value="{{ title|e }}" required>
+            </div>
+            <div class="widget-field">
+              <label for="subtitle">Sub judul</label>
+              <input id="subtitle" type="text" name="subtitle" maxlength="120" value="{{ subtitle|e }}" required>
+            </div>
+            <div class="widget-field">
+              <label for="logo_url">Logo brand (alamat gambar)</label>
+              <input id="logo_url" type="url" name="logo_url" value="{{ logo_url|e }}" placeholder="https://contoh.com/logo.png">
+              <div class="widget-help">Tampil di tengah atas widget, menggantikan logo bawaan. Kosongkan untuk memakai logo Spin68. Paling bagus gambar PNG/SVG berlatar transparan.</div>
+              <div class="widget-preview-logo">
+                <img id="logoPreview" src="{{ logo_url|e if logo_url else '/static/spin68-logo.png' }}" alt="Pratinjau logo" onerror="this.src='/static/spin68-logo.png'">
+              </div>
+              <div class="widget-preview-caption">Pratinjau logo di widget</div>
+            </div>
+            <div class="widget-field" style="margin-bottom:0">
+              <span class="widget-label">Tema warna</span>
+              <div class="widget-themes">
+                {% for value,label,dot in [('gold','Emas','gold'),('red','Merah Neon','red'),('blue','Biru','blue'),('green','Hijau','green')] %}
+                <label class="widget-theme"><input type="radio" name="theme" value="{{ value }}" {% if theme == value %}checked{% endif %}><span class="theme-dot theme-{{ dot }}"></span>{{ label }}</label>
+                {% endfor %}
+              </div>
+              <div class="widget-help" style="margin-top:9px">Mengubah warna bingkai papan, tombol utama, popup hadiah, dan tombol koin di website. Nominal hadiah tetap emas.</div>
+            </div>
+          </div>
+        </section>
+        <div style="display:flex;justify-content:flex-end">
+          <button class="widget-save" type="submit">Simpan Pengaturan Widget</button>
+        </div>
+      </div>
+    </div>
+  </form>
+</main>
+<script>
+(() => {
+ const input=document.getElementById('logo_url'), preview=document.getElementById('logoPreview');
+ if(input&&preview){input.addEventListener('input',()=>{if(input.value.trim())preview.src=input.value.trim();else preview.src='/static/spin68-logo.png';});}
+})();
+</script>
+{% endblock %}

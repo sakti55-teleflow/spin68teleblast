@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block title %}Bot Reply Settings - Spin68 Teleblast{% endblock %}
+{% block head %}
+<style>
+.reply-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.reply-card{min-width:0;margin:0}.reply-card h3{display:flex;align-items:center;gap:10px;padding:16px 20px;font-size:15px}
+.reply-card .card-body{padding:20px;display:grid;gap:12px}.reply-card label{font-weight:650;font-size:13px;display:block;margin-bottom:6px}
+.reply-card textarea,.reply-card input{width:100%;line-height:1.55;font:inherit;font-size:14px}
+.reply-card textarea{min-height:112px;resize:vertical;white-space:pre-wrap}
+.reply-card textarea:focus,.reply-card input:focus{outline:2px solid var(--gold);outline-offset:2px}
+.reply-card textarea.long-message{min-height:175px}
+.reply-hint{font-size:12px;line-height:1.5;color:var(--muted);margin:6px 0 0}
+.reply-alert{border:1px solid #25684e;background:#123528;color:#70efb1;padding:14px 16px;border-radius:8px;margin:0 0 16px;font-size:14px;line-height:1.5}
+.reply-alert.error{border-color:#863942;background:#381f29;color:#ffb2b9}
+.reply-section-title{margin:22px 0 12px;font-size:17px}
+.reply-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px;padding:14px 16px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:10px;position:sticky;bottom:8px;z-index:2;box-shadow:0 4px 18px #0005}
+.reply-save{background:var(--gold);color:#19160f;padding:12px 20px;min-height:44px}.reply-save:hover{filter:brightness(1.1)}
+.reply-advanced{margin-top:20px}.reply-advanced summary{padding:16px 18px;cursor:pointer;font-size:15px;font-weight:700}
+.reply-advanced .card-body{display:grid;gap:16px;padding-top:0}.reply-advanced .reply-card{background:var(--panel2)}
+.reply-advanced .reply-grid{gap:12px}.reply-advanced .reply-card h3{font-size:13px}
+.reply-wide{grid-column:1/-1}
+@media(max-width:850px){.reply-grid{grid-template-columns:1fr}.reply-card .card-body{padding:15px}.reply-card textarea{min-height:100px}.reply-wide{grid-column:auto}}
+</style>
+{% endblock %}
+{% macro field(key, label, hint='', single=false, long=false) %}
+<div>
+  <label for="{{ key }}">{{ label }}</label>
+  {% if single %}
+  <input id="{{ key }}" name="{{ key }}" type="text" required maxlength="{{ limits[key] }}" value="{{ values[key] }}">
+  {% else %}
+  <textarea id="{{ key }}" name="{{ key }}" class="{{ 'long-message' if long else '' }}" required maxlength="{{ limits[key] }}">{{ values[key] }}</textarea>
+  {% endif %}
+  {% if hint %}<p class="reply-hint">{{ hint }}</p>{% endif %}
+</div>
+{% endmacro %}
+{% block content %}
+<main class="page">
+  <section class="hero">
+    <h1>Bot Reply Settings</h1>
+    <p>Atur nama tombol dan semua balasan otomatis bot Telegram tanpa mengubah app.py.</p>
+  </section>
+  {% if saved %}<div class="reply-alert" role="status">✓ Perubahan berhasil disimpan. Balasan baru langsung berlaku.</div>{% endif %}
+  {% if errors %}<div class="reply-alert error" role="alert">{% for error in errors %}<div>{{ error }}</div>{% endfor %}</div>{% endif %}
+  <form method="post" action="/bot-replies/save">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <h2 class="reply-section-title">Pesan &amp; menu utama</h2>
+    <div class="reply-grid">
+      <section class="card reply-card">
+        <h3>👋 Pesan selamat datang (/start)</h3>
+        <div class="card-body">
+          {{ field('bot_reply_welcome', 'Isi pesan sambutan', 'Dikirim saat member mengetik /start.', long=true) }}
+        </div>
+      </section>
+      <section class="card reply-card">
+        <h3>🎁 Claim Bonus</h3>
+        <div class="card-body">
+          {{ field('bot_button_claim', 'Nama tombol', single=true) }}
+          {{ field('bot_reply_claim_prompt', 'Balasan saat tombol dipilih', 'Meminta member mengirim User ID.') }}
+          {{ field('bot_reply_claim_received', 'Balasan setelah User ID dikirim', 'Pertahankan {user_id} tepat satu kali. Bot menggantinya dengan ID yang dikirim member.') }}
+        </div>
+      </section>
+      <section class="card reply-card">
+        <h3>⚠️ Kendala Depo/WD</h3>
+        <div class="card-body">
+          {{ field('bot_button_kendala', 'Nama tombol', single=true) }}
+          {{ field('bot_reply_kendala', 'Isi balasan otomatis') }}
+        </div>
+      </section>
+      <section class="card reply-card">
+        <h3>🔥 Link Gacor</h3>
+        <div class="card-body">
+          {{ field('bot_button_link_gacor', 'Nama tombol', single=true) }}
+          {{ field('bot_reply_link_gacor', 'Isi balasan dan daftar link', 'Ubah, tambah, atau hapus URL; satu link per baris.', long=true) }}
+        </div>
+      </section>
+    </div>
+    <details class="card reply-advanced" {% if errors %}open{% endif %}>
+      <summary>🎫 Balasan klaim kupon gosok (4 pesan)</summary>
+      <div class="card-body">
+        <p class="reply-hint">Hanya mengubah teks. Pengecekan klaim dan hasil hadiah tetap mengikuti database.</p>
+        <div class="reply-grid">
+          <section class="card reply-card reply-wide"><h3>Detail klaim</h3><div class="card-body">
+            {{ field('bot_reply_scratch_details', 'Template pesan', 'Pertahankan {username}, {nominal}, {claim_id}, dan {note} masing-masing tepat satu kali.', long=true) }}
+          </div></section>
+          <section class="card reply-card"><h3>Data kupon cocok</h3><div class="card-body">
+            {{ field('bot_reply_scratch_matched', 'Isi catatan', 'Dimasukkan ke {note} ketika data kupon cocok.') }}
+          </div></section>
+          <section class="card reply-card"><h3>Data kupon belum cocok</h3><div class="card-body">
+            {{ field('bot_reply_scratch_unmatched', 'Isi catatan', 'Dimasukkan ke {note} ketika data belum cocok.') }}
+          </div></section>
+          <section class="card reply-card reply-wide"><h3>Link klaim tidak valid</h3><div class="card-body">
+            {{ field('bot_reply_scratch_invalid', 'Isi balasan') }}
+          </div></section>
+        </div>
+      </div>
+    </details>
+    <div class="reply-actions">
+      <div><p class="reply-hint">Disimpan ke database. Tidak perlu restart bot. Ketik /start di Telegram untuk memperbarui tombol.</p><p class="reply-hint">Butuh balasan otomatis tambahan? <a href="/flows">Atur Flows</a>.</p></div>
+      <button class="reply-save" type="submit">Simpan Perubahan</button>
+    </div>
+  </form>
+</main>
+{% endblock %}

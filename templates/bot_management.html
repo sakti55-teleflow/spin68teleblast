@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Bot Management - Spin68 Teleblast{% endblock %}
+{% block content %}<main class="page"><section class="hero"><span class="pill">BOT MANAGEMENT</span><h1>Bot Management</h1><p>Terintegrasi dengan database Spin68 Teleblast.</p></section>
+<div class="grid"><section class="card stat">Bot Username<b>@{{ bot_info.username or '-' }}</b></section><section class="card stat">Webhook<b>{{ 'AKTIF' if webhook_info.url else 'BELUM AKTIF' }}</b></section></div>
+<section class="card"><h3>Status Webhook</h3><div class="card-body"><table><tr><th>URL</th><td>{{ webhook_info.url or '-' }}</td></tr><tr><th>Pending</th><td>{{ webhook_info.pending_update_count or 0 }}</td></tr><tr><th>Update block/unblock</th><td>{% if not webhook_info.url %}Belum diketahui{% elif not webhook_info.allowed_updates or 'my_chat_member' in webhook_info.allowed_updates %}Diizinkan{% else %}Belum diizinkan — aktifkan my_chat_member dalam konfigurasi webhook{% endif %}</td></tr><tr><th>Last Error</th><td>{{ webhook_info.last_error_message or '-' }}</td></tr></table></div></section></main>{% endblock %}

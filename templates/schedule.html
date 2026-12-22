@@ -1,0 +1,4 @@
+{% extends "base.html" %}
+{% block title %}Schedule - Spin68 Teleblast{% endblock %}
+{% block content %}<main class="page"><section class="hero"><span class="pill">SCHEDULE CENTER</span><h1>Schedule</h1><p>Terintegrasi dengan database Spin68 Teleblast.</p></section>
+<section class="card"><h3>Scheduled Broadcast</h3><div class="card-body"><table><thead><tr><th>ID</th><th>Pesan</th><th>Jadwal</th><th>Target</th><th>Status</th><th></th></tr></thead><tbody>{% for r in rows %}<tr><td>{{ r.id }}</td><td>{{ r.text }}</td><td>{{ r.run_at }}</td><td>{{ r.target_count }}</td><td>{{ 'TERKIRIM' if r.sent else 'MENUNGGU' }}</td><td>{% if not r.sent %}<form method="post" action="/schedule/cancel"><input type="hidden" name="schedule_id" value="{{ r.id }}"><button class="btn-danger">Batalkan</button></form>{% endif %}</td></tr>{% endfor %}</tbody></table></div></section></main>{% endblock %}

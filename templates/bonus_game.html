@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ title|e }} - {{ brand|e }}</title>
+{% if gtm_id %}
+<script>
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({"gtm.start": new Date().getTime(), event: "gtm.js"});
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id={{ gtm_id|e }}"></script>
+{% endif %}
+<script>
+  window.dataLayer = window.dataLayer || [];
+  window.spin68Track = function(eventName, params) {
+    window.dataLayer.push(Object.assign({event: eventName}, params || {}));
+  };
+</script>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#39204f 0,#171022 48%,#090811 100%);color:#fff;font-family:Arial,Helvetica,sans-serif;padding:22px 14px 50px}.wrap{max-width:760px;margin:auto}.brand-logo{display:block;width:min(340px,90%);max-height:100px;height:auto;object-fit:contain;margin:0 auto 10px;filter:drop-shadow(0 3px 12px #d69a3555)}.sub{text-align:center;color:#e9d9b4;margin:8px 0 20px}.panel{border:1px solid #a77b36;border-radius:20px;padding:20px;background:linear-gradient(145deg,rgba(50,25,62,.95),rgba(16,12,28,.98));box-shadow:0 0 35px #d49b3226,inset 0 0 25px #d49b3212}.heading{text-align:center;color:#f7d77e;font-size:clamp(22px,5vw,32px);font-weight:900;text-transform:uppercase;text-shadow:0 2px 12px #e6aa36}.subtitle{text-align:center;color:#f5e7c5;margin:8px 0 18px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:row;gap:12px;width:100%}.coupon{border:2px solid #e8b94e;border-radius:15px;padding:10px;background:linear-gradient(150deg,#6b1531,#260e27 60%,#100d20);box-shadow:0 5px 15px #0008,inset 0 0 15px #ffd76b2b;cursor:pointer;min-height:125px;color:#ffe49a;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;min-width:0;transition:transform .18s,border-color .18s}.coupon:hover{transform:translateY(-3px);border-color:#fff0a5}.coupon:disabled{opacity:.6;cursor:not-allowed}.number{font-size:24px;font-weight:900;border:2px solid #f6d57d;border-radius:50%;width:38px;height:38px;flex:0 0 38px;margin:0;display:grid;place-items:center;background:#391125;box-shadow:0 0 12px #ffca55}.scratch-label{width:100%;min-width:0;min-height:46px;display:flex;align-items:center;justify-content:center;gap:9px;white-space:nowrap;overflow:hidden;background:linear-gradient(145deg,#f0eee8,#a7a4ad);color:#25212b;border-radius:8px;padding:8px 10px;font-weight:900;font-size:clamp(10px,1.7vw,15px);line-height:1;text-shadow:0 1px #fff;box-shadow:inset 0 0 8px #fff}.scratch-label-text{display:block;overflow:hidden;text-overflow:clip;white-space:nowrap}.coin-badge{display:inline-grid;place-items:center;flex:0 0 25px;width:25px;height:25px;border-radius:50%;border:2px solid #ffe18a;background:radial-gradient(circle at 35% 30%,#fff2a8 0,#f5b62e 42%,#b66a0b 100%);color:#8a4a08;font-size:13px;font-weight:1000;box-shadow:0 1px 5px #71400899,inset 0 0 0 2px #d68b1c}.instruction{text-align:center;color:#f8d77f;font-weight:800;letter-spacing:1px;margin:20px 0 0}.foot{text-align:center;color:#a99ab7;font-size:12px;margin-top:15px}.status{padding:12px;border-radius:10px;background:#21192d;color:#f5dda1;text-align:center;margin-bottom:14px}.modal{display:none;position:fixed;inset:0;background:#05030bdc;z-index:5;align-items:center;justify-content:center;padding:16px}.modal.show{display:flex}.dialog{width:min(440px,100%);background:linear-gradient(145deg,#321b43,#120d20);border:1px solid #d5a64d;border-radius:18px;padding:20px;text-align:center;box-shadow:0 20px 70px #000b}.dialog h2{color:#f6d77f;margin:0 0 8px}.scratchbox{position:relative;width:min(320px,100%);height:170px;margin:16px auto;border:2px solid #e5bf65;border-radius:14px;overflow:hidden;background:linear-gradient(135deg,#fff1a6,#b9802d);display:grid;place-items:center}.prize{color:#4c1a24;font-size:30px;font-weight:1000;text-shadow:0 1px #fff;padding:12px}.scratchbox canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}.hint{font-size:12px;color:#d8c8e4}.close{margin-top:12px;background:#9b2346;color:#fff;border:1px solid #f1c76b;border-radius:9px;padding:10px 18px;font-weight:800;cursor:pointer}.win{color:#ffdf80;font-size:14px;margin-top:10px;display:none}.disabled{opacity:.65;pointer-events:none}@media(max-width:460px){body{padding:12px 9px 30px}.panel{padding:13px}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.coupon{min-height:100px;padding:6px 5px;border-radius:11px;gap:6px}.number{width:30px;height:30px;flex-basis:30px;font-size:19px}.scratch-label{min-height:36px;padding:5px 4px;gap:5px;font-size:clamp(8px,2.5vw,10px)}.coin-badge{width:20px;height:20px;flex-basis:20px;font-size:11px}}
+
+/* Configurable accent themes selected in admin settings */
+body.theme-gold .panel,body.theme-gold .dialog{border-color:#d7a83e}
+body.theme-gold .heading,body.theme-gold .instruction{color:#f5d477}
+body.theme-blue .panel,body.theme-blue .dialog{border-color:#398be8}
+body.theme-blue .heading,body.theme-blue .instruction{color:#8dc4ff}
+body.theme-green .panel,body.theme-green .dialog{border-color:#28b77c}
+body.theme-green .heading,body.theme-green .instruction{color:#83e7b8}
+body.theme-red .panel,body.theme-red .dialog{border-color:#df4267}
+body.theme-red .heading,body.theme-red .instruction{color:#ff9ab0}
+body.theme-gold .coupon{border-color:#e8b94e;background:linear-gradient(150deg,#6b4b15,#2b2010 60%,#100d20)}
+body.theme-gold .number{border-color:#f6d57d;background:#493311}
+body.theme-gold .close,body.theme-gold .claim-link{background:#94651c;border-color:#f6d57d}
+body.theme-blue .coupon{border-color:#55a4ff;background:linear-gradient(150deg,#164b86,#102542 60%,#0d1424)}
+body.theme-blue .number{border-color:#9bcaff;background:#173b69}
+body.theme-blue .close,body.theme-blue .claim-link{background:#1767b5;border-color:#8dc4ff}
+body.theme-green .coupon{border-color:#45d79a;background:linear-gradient(150deg,#126847,#103d34 60%,#0c1b1b)}
+body.theme-green .number{border-color:#8debc0;background:#14533f}
+body.theme-green .close,body.theme-green .claim-link{background:#14784f;border-color:#83e7b8}
+body.theme-red .coupon{border-color:#ff6b8a;background:linear-gradient(150deg,#751b3a,#310f2b 60%,#100d20)}
+body.theme-red .number{border-color:#ffb0c0;background:#4c1730}
+body.theme-red .close,body.theme-red .claim-link{background:#a51e46;border-color:#ff9ab0}
+.claim-link{display:none;margin:14px auto 0;background:#d72f57;color:#fff;text-decoration:none;border:1px solid #ff9ab0;border-radius:9px;padding:11px 16px;font-weight:800;width:max-content;max-width:100%}
+.claim-brand-logo{display:block;width:min(210px,75%);max-height:58px;object-fit:contain;margin:0 auto 12px;filter:drop-shadow(0 2px 8px #d69a3566)}
+</style>
+</head>
+<body class="theme-{{ theme|default('red')|e }}">
+{% if gtm_id %}<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{ gtm_id|e }}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>{% endif %}
+<div class="wrap">
+  <img class="brand-logo" src="{{ logo_url|e if logo_url else '/static/spin68-logo.png' }}" alt="{{ brand|default('Spin68')|e }}" onerror="this.src='/static/spin68-logo.png'">
+  <div class="sub">Bonus member • {{ username|e }}</div>
+  <section class="panel">
+    <div class="heading">{{ title|e }}</div>
+    <div class="subtitle">{{ subtitle|e }}</div>
+    {% if preview_only %}<div class="status">MODE PREVIEW GTM — interaksi uji tidak membuat klaim atau mengubah saldo member.</div>{% endif %}
+    {% if not enabled %}<div class="status">Bonus sedang ditutup. Silakan coba lagi nanti.</div>{% else %}
+    <div class="status" id="status">Pilih satu kupon. Kesempatan hanya dapat digunakan sesuai jeda bermain.</div>
+    <div class="grid" id="couponGrid">
+      {% for n in range(1,10) %}
+      <button class="coupon" type="button" data-coupon="{{ n }}"><span class="number">{{ n }}</span><span class="scratch-label"><span class="scratch-label-text">GOSOK DI SINI</span><span class="coin-badge" aria-hidden="true">Rp</span></span></button>
+      {% endfor %}
+    </div>
+    <div class="instruction">✦ PILIH 1 KUPON, LALU GOSOK ✦</div>
+    {% endif %}
+  </section>
+  <div class="foot">Permainan bonus untuk member terverifikasi. Hasil diproses oleh server.</div>
+</div>
+<div class="modal" id="scratchModal" role="dialog" aria-modal="true" aria-labelledby="scratchTitle">
+  <div class="dialog">
+    <img class="claim-brand-logo" src="/static/spin68-logo.png" alt="Spin68" onerror="this.style.display='none'">
+    <h2 id="scratchTitle">Kupon pilihanmu</h2>
+    <div class="hint">Gosok lapisan perak untuk membuka hadiah.</div>
+    <div class="scratchbox" id="scratchbox"><div class="prize" id="prize">Hadiah</div><canvas id="scratchCanvas" width="640" height="340" aria-label="Gosok untuk membuka hadiah"></canvas></div>
+    <div class="hint" id="scratchHint">Gosok area sampai terbuka.</div>
+    <div class="win" id="winMessage">Hadiah berhasil dibuka. Permintaan klaim tercatat dan menunggu proses admin.</div>
+    <a class="claim-link" id="claimLink" href="#" rel="noopener" style="display:none">Claim di sini</a>
+    <button class="close" id="closeModal" type="button" style="display:none">Selesai</button>
+  </div>
+</div>
+<script>
+(()=>{
+ const enabled={{ 'true' if enabled else 'false' }};
+ const previewOnly={{ 'true' if preview_only else 'false' }};
+ if(!enabled)return;
+ const username={{ username|tojson }};
+ const expires={{ expires|tojson }};
+ const sig={{ sig|tojson }};
+ const claimUrlTemplate={{ claim_url|default('')|tojson }};
+ const claimNewTab={{ 'true' if claim_new_tab|default(true) else 'false' }};
+ let activeClaimId='';
+ let activePrize=0;
+ const grid=document.getElementById('couponGrid');
+ const statusEl=document.getElementById('status');
+ const modal=document.getElementById('scratchModal');
+ const canvas=document.getElementById('scratchCanvas');
+ const ctx=canvas.getContext('2d',{willReadFrequently:true});
+ let busy=false, revealed=false, drawing=false, lastCheck=0, scratchStarted=false, selectedCoupon=null;
+ window.spin68Track('bonus_page_view', {page_type:'scratch_card', preview_mode:previewOnly});
+ function cover(){
+   const g=ctx.createLinearGradient(0,0,canvas.width,canvas.height);g.addColorStop(0,'#eeeef1');g.addColorStop(.45,'#9b9ba3');g.addColorStop(1,'#d8d8dd');ctx.globalCompositeOperation='source-over';ctx.fillStyle=g;ctx.fillRect(0,0,canvas.width,canvas.height);
+   for(let i=0;i<45;i++){ctx.fillStyle='rgba(255,255,255,.12)';ctx.fillRect(Math.random()*canvas.width,Math.random()*canvas.height,30,2)}
+   ctx.fillStyle='#34313a';ctx.font='bold 34px Arial';ctx.textAlign='center';ctx.fillText('GOSOK DI SINI',canvas.width/2,canvas.height/2+12);
+ }
+ function point(e){const r=canvas.getBoundingClientRect();return {x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height}}
+ function erase(e){const p=point(e);ctx.globalCompositeOperation='destination-out';ctx.beginPath();ctx.arc(p.x,p.y,35,0,Math.PI*2);ctx.fill()}
+ function progress(){const data=ctx.getImageData(0,0,canvas.width,canvas.height).data;let clear=0;for(let i=3;i<data.length;i+=4)if(data[i]<40)clear++;return clear/(data.length/4)}
+ function reveal(){
+   if(revealed)return;
+   revealed=true;
+   window.spin68Track('scratch_complete', {coupon_number:selectedCoupon, preview_mode:previewOnly});
+   canvas.style.transition='opacity .5s';canvas.style.opacity='0';setTimeout(()=>canvas.style.display='none',520);
+   document.getElementById('scratchHint').textContent='';
+   document.getElementById('winMessage').style.display='block';
+   const claimLink=document.getElementById('claimLink');
+   if(claimUrlTemplate){
+     const resolved=claimUrlTemplate
+       .replaceAll('{username}',encodeURIComponent(username))
+       .replaceAll('{hadiah}',encodeURIComponent(String(activePrize)))
+       .replaceAll('{id}',encodeURIComponent(String(activeClaimId)));
+     try{
+       const parsed=new URL(resolved,window.location.origin);
+       if(parsed.protocol==='http:'||parsed.protocol==='https:'){
+         claimLink.href=parsed.href;
+         if(claimNewTab){claimLink.target='_blank';}else{claimLink.removeAttribute('target');}
+         claimLink.style.display='inline-block';
+       }
+     }catch(e){}
+   }
+   document.getElementById('closeModal').style.display='inline-block';
+ }
+ canvas.addEventListener('pointerdown',e=>{if(revealed)return;if(!scratchStarted){scratchStarted=true;window.spin68Track('scratch_start', {coupon_number:selectedCoupon, preview_mode:previewOnly});}drawing=true;canvas.setPointerCapture(e.pointerId);erase(e)});
+ canvas.addEventListener('pointermove',e=>{if(!drawing||revealed)return;erase(e);const t=Date.now();if(t-lastCheck>450){lastCheck=t;if(progress()>.42)reveal()}});
+ ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>canvas.addEventListener(ev,()=>{drawing=false;if(!revealed&&progress()>.42)reveal()}));
+ grid.addEventListener('click',async e=>{
+   const btn=e.target.closest('[data-coupon]');if(!btn||busy)return;selectedCoupon=Number(btn.dataset.coupon);window.spin68Track('coupon_select', {coupon_number:selectedCoupon, preview_mode:previewOnly});busy=true;grid.classList.add('disabled');statusEl.textContent='Sedang menyiapkan kupon...';
+   try{
+     let d;
+     if(previewOnly){
+       // Safe GTM preview: exercise the UI and dataLayer without writing a real claim.
+       d={ok:true,prize:5000,message:'Mode preview GTM.'};
+     }else{
+       const body=new URLSearchParams({username,expires,sig,coupon:btn.dataset.coupon});
+       const r=await fetch('/bonus/play',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body});
+       d=await r.json();
+       if(!r.ok||!d.ok){statusEl.textContent=d.message||'Kupon belum dapat diproses.';grid.classList.remove('disabled');busy=false;return}
+     }
+     activePrize=Number(d.prize)||0;
+     activeClaimId=d.claim_id||'preview';
+     document.getElementById('claimLink').style.display='none';
+     document.getElementById('prize').textContent='Rp'+activePrize.toLocaleString('id-ID');window.spin68Track('bonus_claim', {coupon_number:selectedCoupon, prize_amount:activePrize, claim_status:previewOnly?'preview':'pending', preview_mode:previewOnly});
+     document.getElementById('scratchTitle').textContent='Kupon nomor '+btn.dataset.coupon;
+     cover();canvas.style.display='block';canvas.style.opacity='1';revealed=false;scratchStarted=false;modal.classList.add('show');statusEl.textContent='Kupon dipilih. Silakan gosok untuk membuka hadiah.';
+   }catch(err){statusEl.textContent='Koneksi terganggu. Silakan muat ulang halaman.';grid.classList.remove('disabled');busy=false}
+ });
+ document.getElementById('closeModal').addEventListener('click',()=>{modal.classList.remove('show');statusEl.textContent='Kesempatan bermain telah digunakan. Terima kasih!'});
+})();
+</script>
+</body>
+</html>

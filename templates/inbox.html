@@ -1,0 +1,714 @@
+{% extends "base.html" %}
+{% block title %}Inbox - Spin68 Teleblast{% endblock %}
+{% block head %}
+<style>
+.page{
+  max-width:1500px;
+  height:calc(100vh - 56px);
+  padding:12px 14px;
+  overflow:hidden;
+}
+.hero{
+  background:transparent;
+  border:0;
+  border-radius:0;
+  padding:0;
+  margin:0;
+  display:none;
+}
+.inbox{
+  display:grid;
+  grid-template-columns:310px 1fr;
+  height:100%;
+  min-height:0;
+  border:1px solid #202b3d;
+  border-radius:12px;
+  overflow:hidden;
+  background:#0a101a;
+  box-shadow:0 18px 45px rgba(0,0,0,.18);
+}
+.left{
+  border-right:1px solid #202b3d;
+  padding:14px;
+  background:#0b111c;
+  display:flex;
+  flex-direction:column;
+  min-height:0;
+  overflow:hidden;
+}
+.conv-title-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:4px;
+}
+.conv-title{
+  font-size:14px;
+  font-weight:800;
+}
+.sound-btn{
+  width:28px;height:28px;
+  padding:0;
+  display:grid;
+  place-items:center;
+  background:#101a2a;
+  border:1px solid #27364c;
+  border-radius:7px;
+  color:#dcecff;
+}
+.live-dot{
+  display:inline-block;width:7px;height:7px;border-radius:50%;
+  background:#20e381;margin-left:6px;box-shadow:0 0 0 3px rgba(32,227,129,.10)
+}
+.unread-line{
+  color:#69778d;
+  font-size:11px;
+  margin-bottom:12px;
+}
+.search-wrap{margin-bottom:8px}
+.search-wrap input{
+  width:100%;
+  height:34px;
+  background:#080e17;
+  border:1px solid #263247;
+  border-radius:7px;
+  color:#fff;
+  padding:0 10px;
+  font-size:11px;
+}
+.search-wrap input::placeholder{color:#5f6d81}
+.filter-row{
+  display:flex;
+  gap:5px;
+  flex-wrap:wrap;
+  margin-bottom:7px;
+}
+.filter-btn{
+  padding:6px 9px;
+  border:1px solid #2b394d;
+  background:#0f1724;
+  color:#9aa8bb;
+  border-radius:6px;
+  font-size:10px;
+  font-weight:600;
+}
+.filter-btn.active{
+  background:#ef4b55;
+  border-color:#ef4b55;
+  color:#fff;
+}
+.filter-btn .count{
+  display:inline-flex;
+  min-width:17px;
+  height:17px;
+  padding:0 5px;
+  align-items:center;
+  justify-content:center;
+  margin-left:3px;
+  border-radius:999px;
+  background:rgba(255,255,255,.14);
+  font-size:9px;
+}
+.agent-select,
+.date-input{
+  width:100%;
+  height:32px;
+  background:#080e17;
+  border:1px solid #263247;
+  border-radius:7px;
+  color:#fff;
+  padding:0 8px;
+  font-size:10px;
+}
+.agent-select{margin-bottom:7px}
+.date-row{
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  gap:6px;
+  align-items:center;
+  margin-bottom:12px;
+}
+.date-sep{color:#69778d;font-size:11px}
+.chat-list{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  flex:1;
+  min-height:0;
+  overflow-y:auto;
+  overflow-x:hidden;
+  padding-right:4px;
+  overscroll-behavior:contain;
+}
+.chat{
+  display:block;
+  color:#fff;
+  text-decoration:none;
+  padding:10px 11px;
+  border:1px solid #233147;
+  border-radius:9px;
+  background:#0c1522;
+  transition:.15s ease;
+}
+.chat:hover{
+  border-color:#33577e;
+  background:#102039;
+}
+.chat.active{
+  background:#102239;
+  border-color:#3d86c7;
+}
+.chat-head{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  font-size:13px;
+  margin-bottom:4px;
+}
+.chat-sub{
+  color:#6fb7ff;
+  font-size:11px;
+  margin-bottom:6px;
+}
+.chat-last{
+  color:#c9d4e3;
+  font-size:11px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.dot{
+  width:9px;height:9px;
+  border-radius:50%;
+  background:#ff4e5b;
+  box-shadow:0 0 0 3px rgba(255,78,91,.12);
+  flex:none;
+}
+.right{
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  min-height:0;
+  height:100%;
+  overflow:hidden;
+  background:#0a101a;
+}
+.head{
+  padding:12px 14px;
+  border-bottom:1px solid #202b3d;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:#0b111c;
+  min-height:48px;
+  flex:0 0 auto;
+}
+.member-title{font-size:13px;font-weight:800}
+.member-meta{font-size:10px;color:#718299;margin-top:3px}
+.status-chip{
+  display:inline-flex;
+  align-items:center;
+  padding:4px 7px;
+  border-radius:999px;
+  margin-left:6px;
+  font-size:9px;
+  font-weight:800;
+}
+.status-unread{background:#4b1820;color:#ff8991;border:1px solid #7b2b37}
+.status-handling{background:#4b3a12;color:#ffd76e;border:1px solid #80651c}
+.status-resolved{background:#113a27;color:#69e6a4;border:1px solid #1e6443}
+.head-actions{display:flex;gap:6px}
+.head-actions form{margin:0}
+.head-actions button{padding:6px 9px;font-size:10px}
+.msgs{
+  flex:1 1 auto;
+  padding:16px;
+  overflow-y:auto;
+  overflow-x:hidden;
+  min-height:0;
+  overscroll-behavior:contain;
+  background:
+    linear-gradient(rgba(43,75,114,.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(43,75,114,.05) 1px,transparent 1px),
+    #09111b;
+  background-size:44px 44px;
+}
+.rowmsg{display:flex;margin:8px 0}
+.rowmsg.out{justify-content:flex-end}
+.bubble{
+  max-width:72%;
+  padding:9px 11px;
+  border-radius:10px;
+  background:#111e2d;
+  border:1px solid #26384d;
+  line-height:1.4;
+  font-size:12px;
+}
+.rowmsg.out .bubble{
+  background:#123c67;
+  border-color:#245f94;
+}
+.msg-photo{
+  display:block;
+  max-width:320px;
+  max-height:360px;
+  border-radius:9px;
+  margin-bottom:7px;
+}
+.msg-time{
+  display:block;
+  margin-top:5px;
+  color:#7690aa;
+  font-size:9px;
+}
+.quick{
+  padding:8px 12px;
+  border-top:1px solid #202b3d;
+  background:#0b111c;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:wrap;
+  flex:0 0 auto;
+}
+.quick-label{
+  color:#77869a;
+  font-size:10px;
+  margin-right:3px;
+}
+.quick button{
+  background:#0d1724;
+  border:1px solid #31445c;
+  color:#dcecff;
+  font-size:10px;
+  padding:6px 9px;
+  border-radius:5px;
+}
+.quick button:hover{
+  border-color:#4aa3ff;
+  background:#102239;
+}
+.reply{
+  padding:10px 12px;
+  border-top:1px solid #202b3d;
+  background:#0b111c;
+  display:flex;
+  gap:8px;
+  flex:0 0 auto;
+}
+.reply textarea{
+  flex:1;
+  min-height:48px;
+  max-height:130px;
+  resize:vertical;
+  background:#080e17;
+  border:1px solid #263247;
+  color:#fff;
+  border-radius:8px;
+  padding:10px;
+  font-family:inherit;
+}
+.reply button{
+  min-width:72px;
+  background:#3f95ed;
+}
+.empty-state{
+  height:100%;
+  display:grid;
+  place-items:center;
+  color:#74859a;
+  font-size:12px;
+}
+
+.chat-list::-webkit-scrollbar,
+.msgs::-webkit-scrollbar{
+  width:8px;
+}
+
+.chat-list::-webkit-scrollbar-track,
+.msgs::-webkit-scrollbar-track{
+  background:#08101a;
+}
+
+.chat-list::-webkit-scrollbar-thumb,
+.msgs::-webkit-scrollbar-thumb{
+  background:#26384d;
+  border-radius:999px;
+}
+
+.chat-list::-webkit-scrollbar-thumb:hover,
+.msgs::-webkit-scrollbar-thumb:hover{
+  background:#33577e;
+}
+@media(max-width:900px){
+  .page{
+    height:auto;
+    min-height:calc(100vh - 56px);
+    overflow:visible;
+  }
+
+  .inbox{
+    grid-template-columns:1fr;
+    height:auto;
+    min-height:calc(100vh - 56px);
+    overflow:visible;
+  }
+
+  .left{
+    border-right:0;
+    border-bottom:1px solid #202b3d;
+    max-height:48vh;
+  }
+
+  .chat-list{
+    min-height:180px;
+  }
+
+  .right{
+    min-height:520px;
+    height:70vh;
+  }
+}
+</style>
+{% endblock %}
+{% block content %}
+<main class="page">
+<section class="inbox">
+  <aside class="left">
+    <div class="conv-title-row">
+      <div class="conv-title">Conversations</div>
+      <button type="button" class="sound-btn" id="soundToggle" title="Notifikasi aktif">🔊</button>
+    </div>
+
+    <div class="unread-line">
+      <span id="unreadTop">{{ counts.unread }}</span> unread messages <span class="live-dot" title="Live"></span>
+    </div>
+
+    <div class="search-wrap">
+      <input id="search" placeholder="Cari member atau isi chat...">
+    </div>
+
+    <div class="filter-row">
+      <button type="button" class="filter-btn active" data-filter="all">All</button>
+      <button type="button" class="filter-btn" data-filter="unread">Unread <span class="count">{{ counts.unread }}</span></button>
+      <button type="button" class="filter-btn" data-filter="open">Open <span class="count">{{ counts.open }}</span></button>
+    </div>
+
+    <div class="filter-row">
+      <button type="button" class="filter-btn" data-filter="handling">Handling <span class="count">{{ counts.handling }}</span></button>
+      <button type="button" class="filter-btn" data-filter="resolved">Resolved <span class="count">{{ counts.resolved }}</span></button>
+    </div>
+
+    <select id="agentFilter" class="agent-select">
+      <option value="all">All agents</option>
+      {% for agent in agents %}
+      <option value="{{ agent }}">{{ agent }}</option>
+      {% endfor %}
+    </select>
+
+    <div class="date-row">
+      <input id="dateFrom" class="date-input" type="date">
+      <span class="date-sep">→</span>
+      <input id="dateTo" class="date-input" type="date">
+    </div>
+
+    <div id="chatList" class="chat-list">
+      {% for c in chats %}
+      <a
+        class="chat {% if selected and selected.chat_id==c.chat_id %}active{% endif %}"
+        href="/inbox?chat_id={{ c.chat_id }}"
+        data-search="{{ (c.first_name or '')|lower }} {{ (c.username or '')|lower }} {{ c.chat_id }} {{ (c.last_message or '')|lower }}"
+        data-status="{{ c.conversation_status or 'unread' }}"
+        data-agent="{{ c.handled_by or '' }}"
+        data-date="{{ c.last_message_at or '' }}"
+      >
+        <div class="chat-head">
+          {% if c.conversation_status=='unread' %}<span class="dot"></span>{% endif %}
+          <b>{{ c.first_name or 'Tanpa Nama' }}</b>
+          {% if c.username %}<span class="muted">@{{ c.username }}</span>{% endif %}
+        </div>
+        <div class="chat-sub">Telegram ID: {{ c.chat_id }}</div>
+        <div class="chat-last">{{ c.last_message or 'Belum ada pesan' }}</div>
+      </a>
+      {% endfor %}
+    </div>
+  </aside>
+
+  <section class="right">
+    {% if selected %}
+    <div class="head">
+      <div>
+        <div class="member-title">
+          {{ selected.first_name or 'Member' }}
+          {% if selected.username %} · @{{ selected.username }}{% endif %}
+          {% set st = selected.conversation_status or 'unread' %}
+          <span class="status-chip status-{{ st }}">{{ st|upper }}</span>
+        </div>
+        <div class="member-meta">Telegram ID: {{ selected.chat_id }}</div>
+      </div>
+
+      <div class="head-actions">
+        {% if st == 'unread' %}
+        <form method="post" action="/inbox/handle">
+          <input type="hidden" name="chat_id" value="{{ selected.chat_id }}">
+          <button>Handle</button>
+        </form>
+        {% elif st == 'handling' %}
+        <form method="post" action="/inbox/resolve">
+          <input type="hidden" name="chat_id" value="{{ selected.chat_id }}">
+          <button>Resolve</button>
+        </form>
+        <form method="post" action="/inbox/unread">
+          <input type="hidden" name="chat_id" value="{{ selected.chat_id }}">
+          <button class="btn-muted">Unread</button>
+        </form>
+        {% else %}
+        <form method="post" action="/inbox/unread">
+          <input type="hidden" name="chat_id" value="{{ selected.chat_id }}">
+          <button>Reopen</button>
+        </form>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="msgs" id="msgs">
+      {% for m in messages %}
+      <div class="rowmsg {{ m.direction }}">
+        <div class="bubble">
+          {% if m.media_type=='photo' %}
+          <a href="/telegram/media/{{ m.id }}" target="_blank">
+            <img class="msg-photo" src="/telegram/media/{{ m.id }}" alt="Foto Telegram">
+          </a>
+          {% endif %}
+
+          {% if m.text and m.text!='[PHOTO]' %}
+          <div>{{ m.text }}</div>
+          {% endif %}
+
+          <span class="msg-time">{{ m.created_at }}</span>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="quick">
+      <span class="quick-label">Quick Reply</span>
+      {% for q in quick_replies %}
+      <button type="button" class="q" data-text="{{ q.text|e }}">{{ q.label }}</button>
+      {% endfor %}
+    </div>
+
+    <form class="reply" method="post" action="/inbox/reply">
+      <input type="hidden" name="chat_id" value="{{ selected.chat_id }}">
+      <textarea
+        id="replyText"
+        name="text"
+        placeholder="Tulis balasan..."
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="off"
+        spellcheck="false"
+        required
+      ></textarea>
+      <button>Kirim</button>
+    </form>
+    {% else %}
+    <div class="empty-state">Pilih percakapan di sebelah kiri.</div>
+    {% endif %}
+  </section>
+</section>
+</main>
+{% endblock %}
+{% block scripts %}
+<script>
+let currentFilter = 'all';
+let inboxSoundEnabled = true;
+let inboxLastUnread = Number(document.getElementById('unreadTop')?.textContent || 0);
+let inboxAudioContext = null;
+
+function inboxBeep(){
+  if(!inboxSoundEnabled) return;
+
+  try{
+    if(!inboxAudioContext){
+      inboxAudioContext = new (window.AudioContext || window.webkitAudioContext)();
+    }
+
+    const osc = inboxAudioContext.createOscillator();
+    const gain = inboxAudioContext.createGain();
+
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(880, inboxAudioContext.currentTime);
+    gain.gain.setValueAtTime(0.0001, inboxAudioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.08, inboxAudioContext.currentTime + 0.01);
+    gain.gain.exponentialRampToValueAtTime(0.0001, inboxAudioContext.currentTime + 0.18);
+
+    osc.connect(gain);
+    gain.connect(inboxAudioContext.destination);
+
+    osc.start();
+    osc.stop(inboxAudioContext.currentTime + 0.2);
+  }catch(e){}
+}
+
+const soundToggle = document.getElementById('soundToggle');
+if(soundToggle){
+  soundToggle.addEventListener('click', function(){
+    inboxSoundEnabled = !inboxSoundEnabled;
+    this.textContent = inboxSoundEnabled ? '🔊' : '🔇';
+    this.title = inboxSoundEnabled ? 'Notifikasi aktif' : 'Notifikasi dimatikan';
+
+    if(inboxSoundEnabled && !inboxAudioContext){
+      try{
+        inboxAudioContext = new (window.AudioContext || window.webkitAudioContext)();
+      }catch(e){}
+    }
+  });
+}
+
+document.addEventListener('click', function(){
+  if(!inboxAudioContext){
+    try{
+      inboxAudioContext = new (window.AudioContext || window.webkitAudioContext)();
+    }catch(e){}
+  }
+}, {once:true});
+
+function bindQuickReplies(){
+  document.querySelectorAll('.q').forEach(btn=>{
+    if(btn.dataset.bound==='1') return;
+    btn.dataset.bound='1';
+
+    btn.addEventListener('click',()=>{
+      const box=document.getElementById('replyText');
+      if(!box) return;
+
+      box.value=btn.dataset.text||'';
+      box.focus();
+      box.setSelectionRange(box.value.length,box.value.length);
+    });
+  });
+}
+
+function applyFilters(){
+  const q=(document.getElementById('search')?.value||'').toLowerCase().trim();
+  const agent=document.getElementById('agentFilter')?.value||'all';
+  const from=document.getElementById('dateFrom')?.value||'';
+  const to=document.getElementById('dateTo')?.value||'';
+
+  document.querySelectorAll('.chat').forEach(card=>{
+    let show=true;
+    const status=card.dataset.status||'unread';
+    const date=(card.dataset.date||'').slice(0,10);
+
+    if(q && !(card.dataset.search||'').includes(q)) show=false;
+    if(agent!=='all' && (card.dataset.agent||'')!==agent) show=false;
+    if(from && date && date<from) show=false;
+    if(to && date && date>to) show=false;
+
+    if(currentFilter==='open'){
+      if(!(status==='unread'||status==='handling')) show=false;
+    }else if(currentFilter!=='all' && status!==currentFilter){
+      show=false;
+    }
+
+    card.style.display=show?'':'none';
+  });
+}
+
+document.querySelectorAll('.filter-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.filter-btn').forEach(x=>x.classList.remove('active'));
+    btn.classList.add('active');
+    currentFilter=btn.dataset.filter||'all';
+    applyFilters();
+  });
+});
+
+document.getElementById('search')?.addEventListener('input',applyFilters);
+document.getElementById('agentFilter')?.addEventListener('change',applyFilters);
+document.getElementById('dateFrom')?.addEventListener('change',applyFilters);
+document.getElementById('dateTo')?.addEventListener('change',applyFilters);
+
+bindQuickReplies();
+applyFilters();
+
+const msgBox=document.getElementById('msgs');
+if(msgBox) msgBox.scrollTop=msgBox.scrollHeight;
+
+let polling=false;
+
+async function poll(){
+  if(polling||document.hidden) return;
+  polling=true;
+
+  try{
+    const draft=document.getElementById('replyText')?.value||'';
+
+    const r=await fetch(location.href,{
+      cache:'no-store',
+      headers:{'X-Requested-With':'XMLHttpRequest'}
+    });
+
+    if(!r.ok) return;
+
+    const t=await r.text();
+    const d=new DOMParser().parseFromString(t,'text/html');
+
+    const oldMsgs=document.getElementById('msgs');
+    const newMsgs=d.getElementById('msgs');
+
+    if(oldMsgs&&newMsgs&&oldMsgs.innerHTML!==newMsgs.innerHTML){
+      const nearBottom=
+        oldMsgs.scrollHeight-oldMsgs.scrollTop-oldMsgs.clientHeight<120;
+
+      oldMsgs.innerHTML=newMsgs.innerHTML;
+
+      if(nearBottom){
+        oldMsgs.scrollTop=oldMsgs.scrollHeight;
+      }
+    }
+
+    const oldList=document.getElementById('chatList');
+    const newList=d.getElementById('chatList');
+
+    if(oldList&&newList){
+      oldList.innerHTML=newList.innerHTML;
+      applyFilters();
+    }
+
+    const oldUnread=document.getElementById('unreadTop');
+    const newUnread=d.getElementById('unreadTop');
+
+    if(oldUnread&&newUnread){
+      const newCount = Number(newUnread.textContent || 0);
+
+      if(newCount > inboxLastUnread){
+        inboxBeep();
+      }
+
+      inboxLastUnread = newCount;
+      oldUnread.textContent = newCount;
+    }
+
+    const box=document.getElementById('replyText');
+    if(box){
+      box.value=draft;
+    }
+
+    bindQuickReplies();
+
+  }catch(e){
+    console.debug('Inbox polling:',e);
+  }finally{
+    polling=false;
+  }
+}
+
+setInterval(poll,2000);
+
+document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden) poll();
+});
+</script>
+{% endblock %}

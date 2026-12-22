@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Bonus Claim - Spin68 Teleblast{% endblock %}
+{% block head %}
+<style>
+.bonus-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.bonus-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.bonus-stat{padding:15px}.bonus-stat b{display:block;font-size:25px;margin-top:8px}.cols{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}.badge{display:inline-block;border-radius:999px;padding:5px 9px;font-size:11px;font-weight:700;background:#3b3020;color:#f7c65c}.badge.green{background:#123b2b;color:#51e3a0}.badge.red{background:#401c27;color:#ff7888}.small{font-size:11px}.table-wrap{overflow:auto}.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:11px;color:var(--muted)}.field input{min-width:0;width:100%}.settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.btn-green{background:#126b43}.btn-red{background:#8e2637}.btn-outline{background:#111d2c;border:1px solid var(--line)}.notice{padding:11px;border-radius:8px;background:#352918;color:#ffd37b;margin-bottom:12px}.notice.ok{background:#103526;color:#72e6ad}.prob{width:95px}.amount{width:130px}.toggle{display:flex;align-items:center;gap:8px}.right{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}@media(max-width:900px){.cols{grid-template-columns:1fr}.bonus-stats{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.settings-grid{grid-template-columns:1fr}.bonus-stat b{font-size:20px}}
+</style>
+{% endblock %}
+{% block content %}
+<main class="page">
+  <section class="hero bonus-head"><div><span class="pill">BONUS CONTROL</span><h1>Bonus Claim & Gosok Kupon</h1><p>Atur hadiah, peluang, cooldown, dan proses klaim member dari website Spin68.</p></div><span class="badge {% if enabled %}green{% else %}red{% endif %}">● {% if enabled %}Bonus aktif{% else %}Bonus nonaktif{% endif %}</span></section>
+  {% if request.query_params.get('error') == 'odds' %}<div class="notice">Total peluang hadiah aktif harus tepat 100% sebelum disimpan.</div>{% elif request.query_params.get('error') == 'invalid' %}<div class="notice">Periksa kembali nominal dan peluang yang dimasukkan.</div>{% elif request.query_params.get('saved') %}<div class="notice ok">Pengaturan peluang berhasil disimpan.</div>{% endif %}
+  <section class="bonus-stats">
+    <div class="card bonus-stat">Total Klaim<b>{{ stats.total }}</b></div>
+    <div class="card bonus-stat">Menunggu<b style="color:#f4c75e">{{ stats.pending }}</b></div>
+    <div class="card bonus-stat">Sudah Dikirim<b style="color:#4de19b">{{ stats.sent }}</b></div>
+    <div class="card bonus-stat">Total Nominal<b>Rp{{ '{:,.0f}'.format(stats.total_amount).replace(',', '.') }}</b></div>
+  </section>
+  <section class="cols" style="margin-top:14px">
+    <div class="card" id="rewards"><h3>Daftar Hadiah & Peluang</h3><div class="card-body">
+      <p class="muted small">Peluang menggunakan persen. Total peluang untuk hadiah aktif wajib 100%.</p>
+      <form method="post" action="/bonus-admin/rewards/save">
+        <div class="table-wrap"><table><thead><tr><th>Nominal (Rp)</th><th>Peluang (%)</th><th>Aktif</th></tr></thead><tbody>
+        {% for r in rewards %}<tr>
+          <td><input class="amount" type="number" min="0" step="1000" name="amount_{{ r.id }}" value="{{ r.amount }}" required></td>
+          <td><input class="prob" type="number" min="0" max="100" step="0.01" name="probability_{{ r.id }}" value="{{ '%.2f'|format(r.probability_bps / 100) }}" required></td>
+          <td><label class="toggle"><input type="checkbox" name="enabled_{{ r.id }}" value="1" {% if r.enabled %}checked{% endif %}> Aktif</label></td>
+        </tr>{% endfor %}
+        </tbody></table></div>
+        <div class="right" style="margin-top:12px"><button type="submit">Simpan Peluang</button></div>
+      </form>
+      <form method="post" action="/bonus-admin/rewards/add" class="row" style="margin-top:15px"><input type="number" name="amount" min="0" step="1000" placeholder="Nominal hadiah baru" required><button class="btn-muted">+ Tambah Hadiah</button></form>
+      <div class="notice {% if odds_total == 10000 %}ok{% endif %}" style="margin-top:14px">Total peluang aktif: <b>{{ '%.2f'|format(odds_total / 100) }}%</b> {% if odds_total == 10000 %}✓ valid{% else %}— harus 100%{% endif %}</div>
+    </div></div>
+    <div>
+      <div class="card" id="widget-settings"><h3>Pengaturan Bonus Website</h3><div class="card-body">
+        <form method="post" action="/bonus-admin/settings" class="settings-grid">
+          <div class="field" style="grid-column:1/-1"><label>Judul permainan</label><input name="title" maxlength="80" value="{{ title }}"></div>
+          <div class="field" style="grid-column:1/-1"><label>Subjudul</label><input name="subtitle" maxlength="120" value="{{ subtitle }}"></div>
+          <div class="field"><label>Cooldown (jam)</label><input type="number" name="cooldown" min="1" max="720" value="{{ cooldown }}" required></div>
+          <div class="field"><label>Status permainan</label><label class="toggle"><input type="checkbox" name="enabled" value="1" {% if enabled %}checked{% endif %}> Aktifkan</label></div>
+          <div style="grid-column:1/-1"><button type="submit">Simpan Pengaturan</button></div>
+        </form>
+      </div></div>
+      <div class="card" id="integration"><h3>Integrasi Website Spin68</h3><div class="card-body small muted">
+        <p>Member membuka permainan melalui URL bertanda tangan dari website setelah login:</p>
+        <code>/bonus?username=...&amp;expires=...&amp;sig=...</code>
+        <p>Website dan Render harus memakai rahasia HMAC yang sama pada environment <b>WIDGET_SECRET</b>. Jangan membuka permainan dengan username yang dikirim tanpa tanda tangan.</p>
+        <p>Alamat halaman permainan: <a href="/bonus" style="color:#7ec3ff">/bonus</a> (memerlukan tautan bertanda tangan).</p>
+      </div></div>
+    </div>
+  </section>
+  <section class="card" id="claims" style="margin-top:14px"><div class="card-body bonus-head"><div><h3 style="padding:0;border:0">Riwayat Klaim</h3><p class="muted small">Klaim dari permainan website yang menunggu diproses admin.</p></div><a class="btn btn-outline" href="/bonus-admin/export.csv">Export CSV</a></div>
+    <div class="table-wrap"><table><thead><tr><th>Waktu</th><th>Username</th><th>Kupon</th><th>Hadiah</th><th>Status</th><th>Aksi</th></tr></thead><tbody>
+    {% for claim in claims %}<tr><td>{{ claim.created_at }}</td><td><b>{{ claim.username }}</b></td><td>#{{ claim.coupon_number }}</td><td style="color:#f3c45d;font-weight:800">Rp{{ '{:,.0f}'.format(claim.reward_amount).replace(',', '.') }}</td><td><span class="badge {% if claim.status == 'sent' %}green{% elif claim.status == 'rejected' %}red{% endif %}">{{ 'Dikirim' if claim.status == 'sent' else ('Ditolak' if claim.status == 'rejected' else 'Menunggu') }}</span></td><td>{% if claim.status == 'pending' %}<div class="right"><form method="post" action="/bonus-admin/claims/{{ claim.id }}/status"><input type="hidden" name="status" value="sent"><button class="btn-green">Kirim</button></form><form method="post" action="/bonus-admin/claims/{{ claim.id }}/status"><input type="hidden" name="status" value="rejected"><button class="btn-red">Tolak</button></form></div>{% else %}<span class="muted small">Selesai</span>{% endif %}</td></tr>
+    {% else %}<tr><td colspan="6" class="muted">Belum ada klaim bonus.</td></tr>{% endfor %}
+    </tbody></table></div>
+  </section>
+</main>
+{% endblock %}

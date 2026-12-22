@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Keamanan - Spin68 Teleblast{% endblock %}
+{% block content %}
+<main class="page">
+  <section class="hero"><span class="pill">SECURITY</span><h1>Keamanan Bonus</h1><p>Validasi identitas member sebelum membuka permainan gosok kupon.</p></section>
+  <section class="card"><div class="card-body">
+    {% if secret_ready %}<div style="padding:13px;border:1px solid #236c4c;background:#102a20;border-radius:9px;color:#6ce4a8">● WIDGET_SECRET sudah tersedia di environment server.</div>
+    {% else %}<div style="padding:13px;border:1px solid #8b3848;background:#2c1720;border-radius:9px;color:#ff8797">⚠ WIDGET_SECRET belum diatur. Permainan publik akan menolak link yang tidak ditandatangani.</div>{% endif %}
+    <h3 style="padding-left:0;border:0;margin-top:20px">Cara kerja kunci username</h3>
+    <ol class="muted" style="line-height:1.9;font-size:13px">
+      <li>Member harus login di website Spin68.</li>
+      <li>Backend website menandatangani username dan waktu kedaluwarsa dengan HMAC-SHA256.</li>
+      <li>Render memverifikasi tanda tangan sebelum halaman bonus dan endpoint bermain menerima request.</li>
+      <li>Link berlaku maksimal 15 menit dan cooldown diperiksa ulang di database.</li>
+      <li>Hasil hadiah dipilih server dan klaim disimpan sebagai Menunggu.</li>
+    </ol>
+    <p class="muted" style="font-size:12px">Jangan letakkan WIDGET_SECRET di HTML, JavaScript, atau aplikasi browser. Secret harus disimpan hanya di environment backend website dan Render.</p>
+    <p><b>Klaim menunggu:</b> {{ pending_bonus_count }}</p>
+    <a class="btn" href="/bonus-admin#integration">Lihat panduan integrasi</a>
+  </div></section>
+</main>
+{% endblock %}

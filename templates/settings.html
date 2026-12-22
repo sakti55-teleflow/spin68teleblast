@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Settings - Spin68 Teleblast{% endblock %}
+{% block content %}<main class="page"><section class="hero"><span class="pill">SETTINGS</span><h1>Settings</h1><p>Terintegrasi dengan database Spin68 Teleblast.</p></section>
+<section class="card"><h3>Setting</h3><div class="card-body"><form class="row" method="post" action="/settings/save"><input name="key" placeholder="key" required><input name="value" style="flex:1" placeholder="value"><button>Simpan</button></form></div></section>
+<section class="card"><h3>Daftar Setting</h3><div class="card-body"><table><thead><tr><th>Key</th><th>Value</th><th>Updated</th></tr></thead><tbody>{% for r in rows %}<tr><td>{{ r.key }}</td><td>{{ r.value }}</td><td>{{ r.updated_at }}</td></tr>{% endfor %}</tbody></table></div></section></main>{% endblock %}
